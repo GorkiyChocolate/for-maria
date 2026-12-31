@@ -229,9 +229,10 @@
   }
 
   /**
-   * LocalStorage Progress Persistence & Validation
+   * In-memory session state manager (progress is intentionally NOT persisted across reloads;
+   * any legacy LocalStorage key is cleared on load so every visit starts fresh from Screen 1).
    */
-  function createProgressStore(storageKey, totalPhotos) {
+  function createProgressStore(storageKey) {
     function defaultState() {
       return {
         introAccepted: false,
@@ -242,67 +243,23 @@
       };
     }
 
-    function sanitize(raw) {
-      if (!raw || typeof raw !== "object") {
-        return defaultState();
-      }
-      const introAccepted = Boolean(raw.introAccepted);
-
-      // Ensure viewedIds remain strictly sequential 1..k without gaps
-      const rawViewed = Array.isArray(raw.viewedIds) ? raw.viewedIds : [];
-      const set = new Set(rawViewed.map((n) => Number(n)));
-      const viewedIds = [];
-      for (let i = 1; i <= totalPhotos; i++) {
-        if (set.has(i)) {
-          viewedIds.push(i);
-        } else {
-          break;
+    function clear() {
+      try {
+        if (storageKey) {
+          window.localStorage.removeItem(storageKey);
         }
+      } catch (_err) {
+        // Ignore storage errors in restricted contexts
       }
-
-      const unlockedUpTo = Math.min(totalPhotos, viewedIds.length + 1);
-      const finaleUnlocked = viewedIds.length >= totalPhotos;
-
-      const litSegments = [];
-      const maxSeg = finaleUnlocked ? totalPhotos + 1 : unlockedUpTo;
-      for (let s = 1; s <= maxSeg; s++) {
-        litSegments.push(s);
-      }
-
-      return {
-        introAccepted,
-        viewedIds,
-        unlockedUpTo,
-        litSegments,
-        finaleUnlocked,
-      };
     }
 
     function load() {
-      try {
-        const str = window.localStorage.getItem(storageKey);
-        if (!str) return defaultState();
-        return sanitize(JSON.parse(str));
-      } catch (_err) {
-        return defaultState();
-      }
+      clear();
+      return defaultState();
     }
 
-    function save(state) {
-      try {
-        const clean = sanitize(state);
-        window.localStorage.setItem(storageKey, JSON.stringify(clean));
-      } catch (_err) {
-        // Ignore private mode quota errors gracefully
-      }
-    }
-
-    function clear() {
-      try {
-        window.localStorage.removeItem(storageKey);
-      } catch (_err) {
-        // Ignore
-      }
+    function save() {
+      // Progress persistence disabled by design: every reload starts fresh
     }
 
     return {

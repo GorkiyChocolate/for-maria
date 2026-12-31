@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" fill="none">
+  <defs>
+    <linearGradient id="envPaper" x1="20" y1="20" x2="300" y2="200" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFF9EE"/>
+      <stop offset="55%" stop-color="#F6E9D6"/>
+      <stop offset="100%" stop-color="#E7D4B7"/>
+    </linearGradient>
+    <linearGradient id="envFlap" x1="160" y1="18" x2="160" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFF9EE"/>
+      <stop offset="70%" stop-color="#F2E2CA"/>
+      <stop offset="100%" stop-color="#DFC8A7"/>
+    </linearGradient>
+    <radialGradient id="waxSeal" cx="38%" cy="34%" r="65%">
+      <stop offset="0%" stop-color="#9E3650"/>
+      <stop offset="55%" stop-color="#651E30"/>
+      <stop offset="100%" stop-color="#3D0F1B"/>
+    </radialGradient>
+    <linearGradient id="envGold" x1="0" y1="0" x2="320" y2="220" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D9B575"/>
+      <stop offset="50%" stop-color="#FFE6A7"/>
+      <stop offset="100%" stop-color="#B8904E"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Soft shadow -->
+  <rect x="18" y="24" width="284" height="182" rx="12" fill="#080F19" opacity="0.38"/>
+
+  <!-- Envelope body -->
+  <rect x="16" y="18" width="288" height="184" rx="10" fill="url(#envPaper)" stroke="#D9B575" stroke-width="1.5"/>
+
+  <!-- Inner gold filigree frame -->
+  <rect x="25" y="27" width="270" height="166" rx="6" stroke="url(#envGold)" stroke-width="1" stroke-opacity="0.75" stroke-dasharray="1 0"/>
+
+  <!-- Bottom & side folds -->
+  <path d="M18 198L160 112L302 198" stroke="#D7C09E" stroke-width="1.3" fill="#EFE0C9" fill-opacity="0.45"/>
+  <path d="M18 22L126 112M302 22L194 112" stroke="#DEC9AA" stroke-width="1.1"/>
+
+  <!-- Top Flap -->
+  <path d="M17 22L152 122C156.8 125.5 163.2 125.5 168 122L303 22C301 19.5 298 18 294 18H26C22 18 19 19.5 17 22Z"
+        fill="url(#envFlap)" stroke="#D9B575" stroke-width="1.2"/>
+  <path d="M29 25L155 116C158 118.2 162 118.2 165 116L291 25"
+        stroke="#D9B575" stroke-width="0.9" stroke-opacity="0.65"/>
+
+  <!-- Small Pine Sprigs tucked behind the wax seal -->
+  <g id="pine-sprigs">
+    <!-- Left sprig -->
+    <path d="M154 122C136 115 118 110 102 108" stroke="#20543D" stroke-width="2" stroke-linecap="round"/>
+    <path d="M142 117L131 108M134 114L122 106M125 112L114 104M138 117L127 123M128 114L117 119M118 111L107 115"
+          stroke="#2D6B4A" stroke-width="1.8" stroke-linecap="round"/>
+    <!-- Right sprig -->
+    <path d="M166 122C184 115 202 110 218 108" stroke="#20543D" stroke-width="2" stroke-linecap="round"/>
+    <path d="M178 117L189 108M186 114L198 106M195 112L206 104M182 117L193 123M192 114L203 119M202 111L213 115"
+          stroke="#2D6B4A" stroke-width="1.8" stroke-linecap="round"/>
+    <!-- Tiny golden berries -->
+    <circle cx="136" cy="112" r="2.2" fill="#D9B575"/>
+    <circle cx="184" cy="112" r="2.2" fill="#D9B575"/>
+  </g>
+
+  <!-- Burgundy Wax Seal -->
+  <g id="wax-seal" transform="translate(160, 122)">
+    <path d="M0 -22C7 -22 13 -19 18 -15C22 -11 23 -5 22 2C23 9 19 16 13 20C7 23 1 22 -6 22C-13 21 -19 17 -21 10C-23 4 -22 -4 -19 -11C-15 -18 -8 -22 0 -22Z"
+          fill="url(#waxSeal)"/>
+    <circle cx="0" cy="0" r="15.5" stroke="#8F3149" stroke-width="1.4" fill="none"/>
+    <circle cx="0" cy="0" r="13.5" stroke="#3A0D18" stroke-width="0.9" fill="none" opacity="0.7"/>
+    <!-- Embossed golden heart inside seal -->
+    <path d="M0 7.5C-0.4 7.5 -0.8 7.3 -1.1 7C-5.4 3.3 -8.8 -0.1 -8.8 -4.6C-8.8 -7.6 -6.5 -9.8 -3.6 -9.8C-1.9 -9.8 -0.6 -9 0 -7.8C0.6 -9 1.9 -9.8 3.6 -9.8C6.5 -9.8 8.8 -7.6 8.8 -4.6C8.8 -0.1 5.4 3.3 1.1 7C0.8 7.3 0.4 7.5 0 7.5Z"
+          fill="#D9B575" opacity="0.9"/>
+  </g>
+</svg>

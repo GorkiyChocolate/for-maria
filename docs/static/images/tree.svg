@@ -1,0 +1,353 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 610" fill="none">
+  <defs>
+    <!-- Ambient golden aura behind the tree -->
+    <radialGradient id="treeAura" cx="50%" cy="48%" r="48%">
+      <stop offset="0%" stop-color="#FFE6A7" stop-opacity="0.22"/>
+      <stop offset="45%" stop-color="#D9B575" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#080F19" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Snowdrift gradients -->
+    <radialGradient id="snowDriftMain" cx="50%" cy="32%" r="54%">
+      <stop offset="0%" stop-color="#FFF9EE" stop-opacity="0.34"/>
+      <stop offset="52%" stop-color="#F6E9D6" stop-opacity="0.18"/>
+      <stop offset="86%" stop-color="#1E3530" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#080F19" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="snowDriftCrest" x1="200" y1="528" x2="200" y2="594" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFF9EE" stop-opacity="0.46"/>
+      <stop offset="45%" stop-color="#F6E9D6" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#080F19" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="snowDriftBack" x1="200" y1="518" x2="200" y2="585" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F6E9D6" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#080F19" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="branchSnow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFF9EE" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#F6E9D6" stop-opacity="0.62"/>
+    </linearGradient>
+
+    <!-- Trunk gradient -->
+    <linearGradient id="trunkGrad" x1="178" y1="505" x2="224" y2="505" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#281811"/>
+      <stop offset="38%" stop-color="#4A2E20"/>
+      <stop offset="72%" stop-color="#382217"/>
+      <stop offset="100%" stop-color="#1E120C"/>
+    </linearGradient>
+
+    <!-- 7 Pine Foliage Gradients (rich depth from dark conifer to sunlit spruce) -->
+    <linearGradient id="tier7Grad" x1="200" y1="395" x2="200" y2="522" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#101D19"/>
+      <stop offset="42%" stop-color="#153F30"/>
+      <stop offset="82%" stop-color="#20543D"/>
+      <stop offset="100%" stop-color="#2D6B4A"/>
+    </linearGradient>
+    <linearGradient id="tier6Grad" x1="200" y1="335" x2="200" y2="466" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#101D19"/>
+      <stop offset="38%" stop-color="#153F30"/>
+      <stop offset="78%" stop-color="#20543D"/>
+      <stop offset="100%" stop-color="#387B55"/>
+    </linearGradient>
+    <linearGradient id="tier5Grad" x1="200" y1="278" x2="200" y2="404" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#122720"/>
+      <stop offset="40%" stop-color="#194836"/>
+      <stop offset="82%" stop-color="#266045"/>
+      <stop offset="100%" stop-color="#387B55"/>
+    </linearGradient>
+    <linearGradient id="tier4Grad" x1="200" y1="222" x2="200" y2="342" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#122921"/>
+      <stop offset="45%" stop-color="#20543D"/>
+      <stop offset="86%" stop-color="#2D6B4A"/>
+      <stop offset="100%" stop-color="#387B55"/>
+    </linearGradient>
+    <linearGradient id="tier3Grad" x1="200" y1="165" x2="200" y2="278" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#153F30"/>
+      <stop offset="52%" stop-color="#20543D"/>
+      <stop offset="88%" stop-color="#2D6B4A"/>
+      <stop offset="100%" stop-color="#387B55"/>
+    </linearGradient>
+    <linearGradient id="tier2Grad" x1="200" y1="112" x2="200" y2="215" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#153F30"/>
+      <stop offset="50%" stop-color="#245C42"/>
+      <stop offset="90%" stop-color="#2D6B4A"/>
+      <stop offset="100%" stop-color="#387B55"/>
+    </linearGradient>
+    <linearGradient id="tier1Grad" x1="200" y1="54" x2="200" y2="152" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1A4937"/>
+      <stop offset="55%" stop-color="#286347"/>
+      <stop offset="100%" stop-color="#387B55"/>
+    </linearGradient>
+
+    <!-- Ornaments & Star Gradients -->
+    <radialGradient id="goldOrnament" cx="35%" cy="30%" r="68%">
+      <stop offset="0%" stop-color="#FFF9EE"/>
+      <stop offset="28%" stop-color="#FFE6A7"/>
+      <stop offset="68%" stop-color="#D9B575"/>
+      <stop offset="100%" stop-color="#8B6933"/>
+    </radialGradient>
+    <radialGradient id="burgundyOrnament" cx="35%" cy="30%" r="68%">
+      <stop offset="0%" stop-color="#E6A1B0"/>
+      <stop offset="26%" stop-color="#9B324B"/>
+      <stop offset="70%" stop-color="#651E30"/>
+      <stop offset="100%" stop-color="#380E18"/>
+    </radialGradient>
+    <linearGradient id="goldThread" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#D9B575" stop-opacity="0.25"/>
+      <stop offset="50%" stop-color="#FFE6A7" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#D9B575" stop-opacity="0.25"/>
+    </linearGradient>
+    <linearGradient id="starFacetLight" x1="180" y1="18" x2="222" y2="68" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFF9EE"/>
+      <stop offset="45%" stop-color="#FFE6A7"/>
+      <stop offset="100%" stop-color="#D9B575"/>
+    </linearGradient>
+    <linearGradient id="starFacetDark" x1="175" y1="26" x2="225" y2="70" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E7C584"/>
+      <stop offset="60%" stop-color="#C89E57"/>
+      <stop offset="100%" stop-color="#967034"/>
+    </linearGradient>
+    <radialGradient id="starHalo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFE6A7" stop-opacity="0.65"/>
+      <stop offset="50%" stop-color="#D9B575" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#D9B575" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Soft atmospheric golden glow behind tree -->
+  <ellipse cx="200" cy="300" rx="192" ry="265" fill="url(#treeAura)"/>
+
+  <!-- Distant soft snow ridge -->
+  <path d="M18 552C76 524 142 520 202 524C264 528 326 522 384 552C392 566 386 586 364 592C258 604 142 604 36 592C14 586 10 566 18 552Z"
+        fill="url(#snowDriftBack)"/>
+
+  <!-- Wooden Trunk with bark grain -->
+  <g id="tree-trunk">
+    <path d="M181 482L176 546C188 552 212 552 224 546L219 482H181Z" fill="url(#trunkGrad)"/>
+    <path d="M188 492C187 510 186 528 185 544" stroke="#5E3B29" stroke-width="1.5" stroke-linecap="round" opacity="0.55"/>
+    <path d="M203 494C204 512 204 530 206 545" stroke="#1A0F0A" stroke-width="1.6" stroke-linecap="round" opacity="0.6"/>
+    <path d="M213 496C214 512 215 526 216 542" stroke="#5E3B29" stroke-width="1.2" stroke-linecap="round" opacity="0.4"/>
+  </g>
+
+  <!-- Foreground Snowdrift Base -->
+  <g id="tree-snow-base">
+    <ellipse cx="200" cy="564" rx="186" ry="38" fill="url(#snowDriftMain)"/>
+    <path d="M18 564C64 534 132 526 200 529C268 532 336 538 382 564C390 574 378 594 344 599C274 608 126 608 56 599C22 594 10 574 18 564Z"
+          fill="url(#snowDriftCrest)"/>
+    <path d="M56 550C114 534 176 532 242 537C292 541 330 546 358 558"
+          stroke="#FFF9EE" stroke-width="1.6" stroke-linecap="round" opacity="0.42"/>
+  </g>
+
+  <!-- =========================================================
+       TIER 7 (Lowest & widest boughs, Y: 400 -> 520)
+       ========================================================= -->
+  <g id="foliage-tier-7">
+    <!-- Deep shadow silhouette underneath -->
+    <path d="M200 392C146 432 82 468 22 494C42 510 68 515 92 507C106 520 132 525 154 514C172 527 196 528 214 516C236 527 264 525 282 512C308 522 336 516 352 504C366 508 378 502 382 492C318 464 256 430 200 392Z"
+          fill="#101D19" transform="translate(0, 7)" opacity="0.82"/>
+    <!-- Main bough layer -->
+    <path d="M200 390C144 430 80 466 20 492C38 506 64 512 88 502C102 516 128 521 150 509C168 523 194 525 212 512C234 524 262 521 280 507C306 519 334 513 350 500C365 505 377 499 382 490C320 463 256 428 200 390Z"
+          fill="url(#tier7Grad)"/>
+    <!-- Highlighted needle tufts -->
+    <path d="M52 496C68 489 82 480 94 470M124 508C136 497 148 485 156 472M246 509C236 497 226 483 220 470M316 504C302 493 288 481 278 468"
+          stroke="#387B55" stroke-width="2.2" stroke-linecap="round" opacity="0.55"/>
+    <!-- Snow patches on bough tips -->
+    <path d="M23 492C37 500 56 504 75 498C62 491 44 488 23 492Z" fill="url(#branchSnow)"/>
+    <path d="M380 490C366 499 348 502 330 496C344 489 362 486 380 490Z" fill="url(#branchSnow)"/>
+    <path d="M168 517C182 523 198 523 211 513C196 511 181 512 168 517Z" fill="url(#branchSnow)" opacity="0.85"/>
+  </g>
+
+  <!-- =========================================================
+       TIER 6 (Y: 334 -> 464)
+       ========================================================= -->
+  <g id="foliage-tier-6">
+    <path d="M200 336C150 374 96 409 38 438C56 452 80 456 102 446C116 460 142 464 164 452C182 465 208 466 226 453C248 464 274 460 292 447C316 457 342 451 362 436C304 407 250 373 200 336Z"
+          fill="#101D19" transform="translate(0, 7)" opacity="0.78"/>
+    <path d="M200 332C148 372 94 407 36 436C54 450 79 454 102 444C116 458 142 462 164 450C182 463 208 464 226 451C248 462 275 458 293 445C317 455 344 449 364 434C306 405 252 370 200 332Z"
+          fill="url(#tier6Grad)"/>
+    <path d="M72 441C88 431 102 419 114 406M184 454C189 440 194 425 197 410M322 442C306 432 292 420 280 407"
+          stroke="#387B55" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+    <path d="M39 436C54 445 73 448 90 442C76 435 58 432 39 436Z" fill="url(#branchSnow)"/>
+    <path d="M361 434C346 444 328 447 310 441C324 434 342 431 361 434Z" fill="url(#branchSnow)"/>
+  </g>
+
+  <!-- =========================================================
+       TIER 5 (Y: 278 -> 404)
+       ========================================================= -->
+  <g id="foliage-tier-5">
+    <path d="M200 280C155 316 108 350 56 378C74 391 98 394 118 385C132 398 158 402 178 391C196 403 220 402 238 390C258 401 284 397 300 384C320 393 338 387 348 376C296 348 246 315 200 280Z"
+          fill="#101D19" transform="translate(0, 7)" opacity="0.76"/>
+    <path d="M200 276C154 313 106 348 54 376C72 389 97 392 118 383C132 396 158 400 178 389C196 401 220 400 238 388C258 399 284 395 300 382C321 391 339 385 350 374C297 346 247 312 200 276Z"
+          fill="url(#tier5Grad)"/>
+    <path d="M94 382C108 371 120 359 131 346M206 392C204 377 203 362 202 348M306 380C292 370 278 358 268 345"
+          stroke="#387B55" stroke-width="2" stroke-linecap="round" opacity="0.52"/>
+    <path d="M57 376C72 384 89 387 106 381C93 375 76 372 57 376Z" fill="url(#branchSnow)"/>
+    <path d="M347 374C333 383 317 385 302 379C316 373 332 370 347 374Z" fill="url(#branchSnow)"/>
+  </g>
+
+  <!-- =========================================================
+       TIER 4 (Y: 222 -> 342)
+       ========================================================= -->
+  <g id="foliage-tier-4">
+    <path d="M200 224C160 258 118 291 74 318C90 330 112 333 132 324C146 337 170 340 190 330C208 341 232 340 248 328C268 338 292 333 306 322C316 326 324 322 330 315C284 288 240 256 200 224Z"
+          fill="#101D19" transform="translate(0, 6)" opacity="0.75"/>
+    <path d="M200 220C159 255 116 288 72 316C88 328 111 331 132 322C146 335 170 338 190 328C208 339 232 338 248 326C268 336 292 331 306 320C317 324 325 320 332 313C285 286 241 253 200 220Z"
+          fill="url(#tier4Grad)"/>
+    <path d="M112 320C124 310 136 298 145 286M262 324C250 312 240 299 232 286"
+          stroke="#387B55" stroke-width="1.9" stroke-linecap="round" opacity="0.52"/>
+    <path d="M75 316C89 324 106 326 121 320C108 314 91 312 75 316Z" fill="url(#branchSnow)"/>
+    <path d="M193 329C207 336 224 336 238 328C224 325 208 325 193 329Z" fill="url(#branchSnow)" opacity="0.82"/>
+  </g>
+
+  <!-- =========================================================
+       TIER 3 (Y: 164 -> 276)
+       ========================================================= -->
+  <g id="foliage-tier-3">
+    <path d="M200 168C166 200 130 230 94 256C108 267 128 270 146 261C160 273 182 276 200 266C218 276 240 273 254 261C272 269 292 265 308 254C270 228 234 199 200 168Z"
+          fill="#101D19" transform="translate(0, 6)" opacity="0.74"/>
+    <path d="M200 164C165 197 128 227 92 254C107 265 127 268 146 259C160 271 182 274 200 264C218 274 240 271 254 259C273 267 293 263 310 252C271 226 235 196 200 164Z"
+          fill="url(#tier3Grad)"/>
+    <path d="M130 258C142 248 152 236 160 224M270 256C258 246 248 234 240 222"
+          stroke="#387B55" stroke-width="1.8" stroke-linecap="round" opacity="0.55"/>
+    <path d="M95 254C108 261 124 263 138 257C126 252 110 250 95 254Z" fill="url(#branchSnow)"/>
+    <path d="M307 252C293 260 277 262 262 256C276 251 292 249 307 252Z" fill="url(#branchSnow)"/>
+  </g>
+
+  <!-- =========================================================
+       TIER 2 (Y: 112 -> 212)
+       ========================================================= -->
+  <g id="foliage-tier-2">
+    <path d="M200 115C172 145 144 172 114 196C128 206 146 208 162 200C175 211 196 212 210 202C225 211 244 209 258 199C270 204 282 201 290 194C258 170 228 143 200 115Z"
+          fill="#101D19" transform="translate(0, 5)" opacity="0.72"/>
+    <path d="M200 111C171 142 142 169 112 194C126 204 145 206 162 198C175 209 196 210 210 200C225 209 245 207 258 197C271 202 283 199 292 192C259 168 229 140 200 111Z"
+          fill="url(#tier2Grad)"/>
+    <path d="M115 194C127 200 141 202 154 196C142 191 128 190 115 194Z" fill="url(#branchSnow)"/>
+    <path d="M289 192C277 198 264 199 252 194C264 189 277 188 289 192Z" fill="url(#branchSnow)"/>
+  </g>
+
+  <!-- =========================================================
+       TIER 1 (Crown tier, Y: 54 -> 148)
+       ========================================================= -->
+  <g id="foliage-tier-1">
+    <path d="M200 58C180 88 158 114 136 136C148 145 164 146 178 139C190 149 210 149 222 139C236 146 252 144 266 135C243 113 220 87 200 58Z"
+          fill="#101D19" transform="translate(0, 5)" opacity="0.7"/>
+    <path d="M200 54C179 85 156 111 134 134C147 143 163 144 178 137C190 147 210 147 222 137C237 144 253 142 268 133C244 111 221 84 200 54Z"
+          fill="url(#tier1Grad)"/>
+    <path d="M137 134C148 140 161 141 172 136C161 131 149 130 137 134Z" fill="url(#branchSnow)"/>
+    <path d="M265 133C254 139 241 140 230 135C241 130 253 129 265 133Z" fill="url(#branchSnow)"/>
+  </g>
+
+  <!-- =========================================================
+       FINE GOLDEN DRAPED THREADS (Tinsel beads & arcs)
+       ========================================================= -->
+  <g id="golden-threads" opacity="0.78">
+    <path d="M148 130C178 152 218 154 254 132" stroke="url(#goldThread)" stroke-width="1.2" stroke-dasharray="2 3"/>
+    <path d="M122 190C168 220 230 222 280 190" stroke="url(#goldThread)" stroke-width="1.25" stroke-dasharray="2.5 3.5"/>
+    <path d="M98 250C156 286 242 288 302 248" stroke="url(#goldThread)" stroke-width="1.3" stroke-dasharray="2.5 3.5"/>
+    <path d="M78 314C148 356 250 358 322 310" stroke="url(#goldThread)" stroke-width="1.35" stroke-dasharray="3 4"/>
+    <path d="M58 374C138 420 258 422 342 372" stroke="url(#goldThread)" stroke-width="1.4" stroke-dasharray="3 4"/>
+    <path d="M40 434C134 486 266 486 358 432" stroke="url(#goldThread)" stroke-width="1.4" stroke-dasharray="3 4"/>
+    <path d="M28 488C128 536 272 536 372 486" stroke="url(#goldThread)" stroke-width="1.4" stroke-dasharray="3 4"/>
+  </g>
+
+  <!-- =========================================================
+       DECORATIVE BAUBLES (Gold & Burgundy ornaments positioned
+       harmoniously between Polaroid slots so nothing collides!)
+       ========================================================= -->
+  <g id="tree-ornaments">
+    <!-- Top tier baubles -->
+    <g transform="translate(154, 108)">
+      <line x1="0" y1="-9" x2="0" y2="-4" stroke="#D9B575" stroke-width="1"/>
+      <circle cx="0" cy="2" r="5.8" fill="url(#burgundyOrnament)"/>
+      <circle cx="-2" cy="0" r="1.6" fill="#FFF9EE" opacity="0.55"/>
+    </g>
+    <g transform="translate(246, 114)">
+      <line x1="0" y1="-9" x2="0" y2="-4" stroke="#D9B575" stroke-width="1"/>
+      <circle cx="0" cy="2" r="5.4" fill="url(#goldOrnament)"/>
+    </g>
+
+    <!-- Upper-mid baubles -->
+    <g transform="translate(200, 198)">
+      <line x1="0" y1="-10" x2="0" y2="-5" stroke="#D9B575" stroke-width="1"/>
+      <rect x="-2" y="-6" width="4" height="2.4" rx="0.8" fill="#D9B575"/>
+      <circle cx="0" cy="2" r="7.2" fill="url(#burgundyOrnament)"/>
+      <path d="M-6.8 2C-2.5 4.5 2.5 4.5 6.8 2" stroke="#D9B575" stroke-width="0.9" opacity="0.8"/>
+      <circle cx="-2.4" cy="-0.8" r="1.8" fill="#FFF9EE" opacity="0.6"/>
+    </g>
+    <g transform="translate(108, 242)">
+      <line x1="0" y1="-9" x2="0" y2="-4" stroke="#D9B575" stroke-width="1"/>
+      <circle cx="0" cy="2" r="6.2" fill="url(#goldOrnament)"/>
+    </g>
+    <g transform="translate(294, 240)">
+      <line x1="0" y1="-9" x2="0" y2="-4" stroke="#D9B575" stroke-width="1"/>
+      <circle cx="0" cy="2" r="6.4" fill="url(#burgundyOrnament)"/>
+      <circle cx="-2" cy="0" r="1.6" fill="#FFF9EE" opacity="0.55"/>
+    </g>
+
+    <!-- Center cluster between Photo #4 (132,324) and Photo #5 (266,322) -->
+    <g transform="translate(198, 314)">
+      <line x1="0" y1="-12" x2="0" y2="-6" stroke="#D9B575" stroke-width="1.1"/>
+      <rect x="-2.4" y="-7" width="4.8" height="2.8" rx="0.8" fill="#D9B575"/>
+      <circle cx="0" cy="2" r="8.6" fill="url(#goldOrnament)"/>
+      <path d="M-8.2 2C-3 5.2 3 5.2 8.2 2" stroke="#651E30" stroke-width="1" opacity="0.65"/>
+      <circle cx="-2.8" cy="-1.4" r="2.1" fill="#FFF9EE" opacity="0.7"/>
+    </g>
+    <g transform="translate(86, 336)">
+      <line x1="0" y1="-9" x2="0" y2="-4" stroke="#D9B575" stroke-width="1"/>
+      <circle cx="0" cy="2" r="6.5" fill="url(#burgundyOrnament)"/>
+    </g>
+    <g transform="translate(314, 334)">
+      <line x1="0" y1="-9" x2="0" y2="-4" stroke="#D9B575" stroke-width="1"/>
+      <circle cx="0" cy="2" r="6.5" fill="url(#goldOrnament)"/>
+    </g>
+
+    <!-- Mid-lower baubles between Level 2 and Level 1 -->
+    <g transform="translate(154, 382)">
+      <line x1="0" y1="-10" x2="0" y2="-5" stroke="#D9B575" stroke-width="1"/>
+      <circle cx="0" cy="2" r="7.2" fill="url(#burgundyOrnament)"/>
+      <circle cx="-2.2" cy="-0.6" r="1.8" fill="#FFF9EE" opacity="0.6"/>
+    </g>
+    <g transform="translate(244, 380)">
+      <line x1="0" y1="-10" x2="0" y2="-5" stroke="#D9B575" stroke-width="1"/>
+      <circle cx="0" cy="2" r="7.2" fill="url(#goldOrnament)"/>
+    </g>
+
+    <!-- Lower skirt baubles -->
+    <g transform="translate(52, 468)">
+      <line x1="0" y1="-10" x2="0" y2="-5" stroke="#D9B575" stroke-width="1"/>
+      <circle cx="0" cy="2" r="7.6" fill="url(#goldOrnament)"/>
+    </g>
+    <g transform="translate(148, 486)">
+      <line x1="0" y1="-10" x2="0" y2="-5" stroke="#D9B575" stroke-width="1"/>
+      <circle cx="0" cy="2" r="8" fill="url(#burgundyOrnament)"/>
+      <path d="M-7.6 2C-2.5 4.8 2.5 4.8 7.6 2" stroke="#D9B575" stroke-width="1" opacity="0.8"/>
+      <circle cx="-2.5" cy="-1" r="2" fill="#FFF9EE" opacity="0.6"/>
+    </g>
+    <g transform="translate(252, 488)">
+      <line x1="0" y1="-10" x2="0" y2="-5" stroke="#D9B575" stroke-width="1"/>
+      <circle cx="0" cy="2" r="7.8" fill="url(#goldOrnament)"/>
+    </g>
+    <g transform="translate(348, 466)">
+      <line x1="0" y1="-10" x2="0" y2="-5" stroke="#D9B575" stroke-width="1"/>
+      <circle cx="0" cy="2" r="7.6" fill="url(#burgundyOrnament)"/>
+      <circle cx="-2.4" cy="-0.8" r="1.9" fill="#FFF9EE" opacity="0.58"/>
+    </g>
+  </g>
+
+  <!-- =========================================================
+       CROWN GOLDEN STAR (center at 200, 44)
+       ========================================================= -->
+  <g id="tree-crown-star">
+    <circle cx="200" cy="44" r="34" fill="url(#starHalo)"/>
+    <!-- Subtle back rays -->
+    <path d="M200 10L202.5 38L230 44L202.5 50L200 78L197.5 50L170 44L197.5 38Z" fill="#FFE6A7" opacity="0.38"/>
+    <!-- 5-pointed dimensional star -->
+    <polygon points="200,17 206.8,34.6 225.7,35.6 211,47.6 215.9,65.9 200,55.6 184.1,65.9 189,47.6 174.3,35.6 193.2,34.6"
+             fill="url(#starFacetDark)" stroke="#FFF9EE" stroke-width="0.9" stroke-opacity="0.75"/>
+    <!-- Faceted inner highlight -->
+    <polygon points="200,17 206.8,34.6 200,44 193.2,34.6" fill="url(#starFacetLight)"/>
+    <polygon points="225.7,35.6 211,47.6 200,44 206.8,34.6" fill="url(#starFacetLight)" opacity="0.88"/>
+    <polygon points="184.1,65.9 189,47.6 200,44 200,55.6" fill="url(#starFacetLight)" opacity="0.85"/>
+    <circle cx="200" cy="44" r="3.4" fill="#FFF9EE" opacity="0.9"/>
+  </g>
+</svg>

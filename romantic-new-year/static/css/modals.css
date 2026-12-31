@@ -90,9 +90,10 @@
 
 .photo-zoom-polaroid {
   position: relative;
-  width: min(88vw, 440px);
-  max-height: calc(var(--app-height) - 96px - var(--safe-top) - var(--safe-bottom));
-  padding: 12px 12px 34px;
+  margin-top: 26px;
+  width: min(86vw, 430px);
+  max-height: calc(var(--app-height) - 132px - var(--safe-top) - var(--safe-bottom));
+  padding: 12px 12px 32px;
   border-radius: 8px;
   background: linear-gradient(165deg, #FFF9EE 0%, #F6E9D6 100%);
   box-shadow:
@@ -108,7 +109,7 @@
 
 .photo-zoom-frame {
   width: 100%;
-  max-height: calc(var(--app-height) - 150px - var(--safe-top) - var(--safe-bottom));
+  max-height: calc(var(--app-height) - 182px - var(--safe-top) - var(--safe-bottom));
   border-radius: 4px;
   overflow: hidden;
   background: #0F1D19;
@@ -119,7 +120,7 @@
 
 .photo-zoom-img {
   max-width: 100%;
-  max-height: calc(var(--app-height) - 154px - var(--safe-top) - var(--safe-bottom));
+  max-height: calc(var(--app-height) - 186px - var(--safe-top) - var(--safe-bottom));
   width: auto;
   height: auto;
   object-fit: contain;

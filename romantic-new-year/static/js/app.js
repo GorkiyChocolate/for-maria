@@ -201,6 +201,7 @@
                 litSegments.value = [1];
               }
               persistProgress();
+              isBusy.value = false;
             },
             onHighlightFirstPhoto: () => {
               nudgedTargetId.value = unlockedUpTo.value;
@@ -209,7 +210,6 @@
                   nudgedTargetId.value = null;
                 }
               }, 1100);
-              isBusy.value = false;
             },
           });
         });

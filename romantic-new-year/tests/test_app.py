@@ -138,3 +138,32 @@ def test_flask_routes_work_without_photos_or_audio(tmp_path: Path):
         assert payload_after["photos"][0]["isPlaceholder"] is False
         assert payload_after["photos"][0]["filename"] == "01.JPG"
 
+
+def test_static_builder_without_and_with_media(tmp_path: Path):
+    repo_root = Path(__file__).resolve().parents[2]
+    sys.path.insert(0, str(repo_root))
+    import build
+
+    # 1. Default build (without --include-media): excludes personal photos & audio
+    out_safe = tmp_path / "docs_safe"
+    res_safe = build.build_static_site(output_dir=out_safe, include_media=False)
+    assert res_safe["photos"] == 0
+    assert res_safe["audio"] == 0
+    assert (out_safe / "index.html").is_file()
+    assert (out_safe / ".nojekyll").is_file()
+    html_safe = (out_safe / "index.html").read_text(encoding="utf-8")
+    assert '"./static/' in html_safe
+    assert '"/static/' not in html_safe
+
+    # 2. Build with --include-media
+    out_media = tmp_path / "docs_media"
+    res_media = build.build_static_site(output_dir=out_media, include_media=True)
+    assert (out_media / "index.html").is_file()
+    assert (out_media / ".nojekyll").is_file()
+    html_media = (out_media / "index.html").read_text(encoding="utf-8")
+    assert '"/static/' not in html_media
+    fonts_css = (out_media / "static" / "fonts" / "fonts.css").read_text(encoding="utf-8")
+    assert "url('./" in fonts_css
+    assert "/static/fonts/" not in fonts_css
+
+

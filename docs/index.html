@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#080F19">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Для Марии ♡</title>
+  <link rel="icon" type="image/svg+xml" href="./static/images/favicon.svg">
+  <link rel="stylesheet" href="./static/fonts/fonts.css">
+  <link rel="stylesheet" href="./static/css/main.css">
+  <link rel="stylesheet" href="./static/css/tree.css">
+  <link rel="stylesheet" href="./static/css/animations.css">
+  <link rel="stylesheet" href="./static/css/modals.css">
+  <link rel="stylesheet" href="./static/css/responsive.css">
+  <style>
+    [v-cloak] { display: none !important; }
+  </style>
+</head>
+<body>
+  <!-- Night Sky Background & Twinkling Stars (always visible behind intro & main scene) -->
+  <div class="night-sky" aria-hidden="true">
+    <div class="sky-vignette"></div>
+    <div class="sky-stars sky-stars--far"></div>
+    <div class="sky-stars sky-stars--near"></div>
+    <div class="sky-horizon-glow"></div>
+  </div>
+
+  <!-- Dynamic Snow & Golden Stardust Canvas (pointer-events: none) -->
+  <canvas id="snow-canvas" class="snow-canvas" aria-hidden="true"></canvas>
+
+  <!-- Vue 3 Application Root -->
+  <div id="app" class="app-root" v-cloak>
+
+    <!-- =========================================================
+         1. FIRST SCREEN (INTRO GATE)
+         Main scene is not rendered or visible until "Да" is pressed
+         ========================================================= -->
+    <section
+      v-if="showIntro"
+      ref="introOverlayRef"
+      class="intro-screen"
+      aria-label="Приветствие"
+    >
+      <div ref="introCardRef" class="intro-card">
+        <div class="intro-card__border"></div>
+
+        <!-- Little golden heart -->
+        <div class="intro-heart-wrap" aria-hidden="true">
+          <svg class="intro-heart-svg" viewBox="0 0 48 48" fill="none">
+            <defs>
+              <linearGradient id="introHeartGrad" x1="8" y1="8" x2="40" y2="42" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FFE6A7"/>
+                <stop offset="55%" stop-color="#D9B575"/>
+                <stop offset="100%" stop-color="#9E773A"/>
+              </linearGradient>
+            </defs>
+            <path d="M24 40.5C23.3 40.5 22.6 40.2 22 39.7C13.9 32.8 7.5 26.5 7.5 18.2C7.5 12.7 11.8 8.4 17.2 8.4C20.3 8.4 22.8 9.9 24 12.1C25.2 9.9 27.7 8.4 30.8 8.4C36.2 8.4 40.5 12.7 40.5 18.2C40.5 26.5 34.1 32.8 26 39.7C25.4 40.2 24.7 40.5 24 40.5Z"
+                  fill="url(#introHeartGrad)"/>
+          </svg>
+        </div>
+
+        <!-- Question -->
+        <div v-if="!introAnswered" class="intro-question-body">
+          <h1 class="intro-question">
+            <span>[[ content.intro.questionLine1 ]]</span>
+            <span>[[ content.intro.questionLine2 ]]</span>
+          </h1>
+
+          <!-- Two strictly identical "Да" buttons -->
+          <div class="intro-actions">
+            <button
+              type="button"
+              class="btn-yes"
+              data-testid="btn-yes-left"
+              @click="handleIntroAccept($event)"
+            >
+              [[ content.intro.buttonLeft ]]
+            </button>
+            <button
+              type="button"
+              class="btn-yes"
+              data-testid="btn-yes-right"
+              @click="handleIntroAccept($event)"
+            >
+              [[ content.intro.buttonRight ]]
+            </button>
+          </div>
+
+          <p class="intro-hint">[[ content.intro.hint ]]</p>
+        </div>
+
+        <!-- Accepted reaction ("Я так и знал ❤️") + golden hearts -->
+        <div v-else ref="introAcceptedRef" class="intro-accepted-body">
+          <div class="intro-floating-hearts" aria-hidden="true">
+            <span
+              v-for="n in 7"
+              :key="n"
+              class="mini-gold-heart"
+              :style="{ '--h-idx': n }"
+            >
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M12 20.5C11.6 20.5 11.3 20.3 11 20.1C6.8 16.5 3.5 13.3 3.5 9C3.5 6.2 5.7 4 8.5 4C10.1 4 11.4 4.8 12 5.9C12.6 4.8 13.9 4 15.5 4C18.3 4 20.5 6.2 20.5 9C20.5 13.3 17.2 16.5 13 20.1C12.7 20.3 12.4 20.5 12 20.5Z" fill="#D9B575"/>
+              </svg>
+            </span>
+          </div>
+          <p class="intro-accepted-text" data-testid="intro-accepted-text">
+            [[ content.intro.acceptedText ]]
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         2. MAIN INTERACTIVE SCENE (Rendered ONLY after "Да")
+         Single full-viewport screen, zero vertical/horizontal scroll
+         ========================================================= -->
+    <main
+      v-if="sceneUnlocked"
+      ref="mainSceneRef"
+      class="main-scene"
+      :class="{ 'main-scene--finale': finaleActive }"
+    >
+      <!-- Subtle full-width snowbank grounding the bottom of the screen -->
+      <div class="viewport-snowbank" aria-hidden="true">
+        <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="vpSnowGrad" x1="720" y1="10" x2="720" y2="120" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#F6E9D6" stop-opacity="0.16"/>
+              <stop offset="55%" stop-color="#152624" stop-opacity="0.52"/>
+              <stop offset="100%" stop-color="#080F19" stop-opacity="0.92"/>
+            </linearGradient>
+          </defs>
+          <path d="M0,48 C260,16 520,64 760,34 C1010,4 1240,52 1440,30 L1440,120 L0,120 Z" fill="url(#vpSnowGrad)"/>
+        </svg>
+      </div>
+
+      <!-- TOP HEADER: "2026 — ∞" & "Нурасыл & Мария" -->
+      <header ref="sceneHeaderRef" class="scene-header">
+        <h1 class="header-title">
+          <span class="header-year">[[ content.meta.headerYear ]]</span>
+          <button
+            type="button"
+            ref="infinityBtnRef"
+            class="infinity-btn"
+            :class="{ 'infinity-btn--active': infinityAnimating }"
+            data-testid="infinity-btn"
+            aria-label="Бесконечность"
+            @click="triggerInfinity($event)"
+          >
+            <span class="infinity-glyph">[[ content.meta.headerInfinity ]]</span>
+            <svg class="infinity-trace-svg" viewBox="0 0 72 36" fill="none" aria-hidden="true">
+              <path
+                ref="infinityPathRef"
+                class="infinity-trace-path"
+                d="M36 18C30 9 19 7 12 12C6 16 6 22 12 25C19 29 30 27 36 18C42 9 53 7 60 12C66 16 66 22 60 25C53 29 42 27 36 18Z"
+                stroke="#FFE6A7"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+            </svg>
+          </button>
+        </h1>
+        <p class="header-names">[[ content.meta.coupleTitle ]]</p>
+
+        <!-- Floating Infinity Message Pill -->
+        <transition name="fade-float">
+          <div
+            v-if="infinityVisible"
+            class="infinity-message-banner"
+            data-testid="infinity-message"
+            role="status"
+            @click="infinityVisible = false"
+          >
+            <span class="infinity-message-text">[[ content.infinity.message ]]</span>
+          </div>
+        </transition>
+      </header>
+
+      <!-- CENTER STAGE: Unified 400x610 Coordinate Container for Tree, Garlands, Star, 8 Polaroids & 3 Gifts -->
+      <div class="tree-stage-wrapper">
+        <div ref="treeStageRef" class="tree-stage">
+          <!-- Warm golden ambient halo behind the tree -->
+          <div
+            class="tree-ambient-glow"
+            :class="{ 'tree-ambient-glow--finale': finaleUnlocked }"
+            aria-hidden="true"
+          ></div>
+
+          <!-- Static artistic SVG Christmas tree -->
+          <img
+            src="./static/images/tree.svg"
+            alt="Новогодняя ёлка"
+            class="tree-illustration"
+            draggable="false"
+          >
+
+          <!-- Dynamic SVG Garland Wires, Glowing Bulbs & Traveling Golden Spark (exact 400x610 viewBox) -->
+          <svg
+            class="garland-overlay-svg"
+            viewBox="0 0 400 610"
+            fill="none"
+            aria-hidden="true"
+          >
+            <defs>
+              <radialGradient id="bulbGlowGrad" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#FFF9EE" stop-opacity="1"/>
+                <stop offset="38%" stop-color="#FFE6A7" stop-opacity="0.88"/>
+                <stop offset="100%" stop-color="#D9B575" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="sparkOrbGrad" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#FFF9EE" stop-opacity="1"/>
+                <stop offset="35%" stop-color="#FFE6A7" stop-opacity="0.95"/>
+                <stop offset="70%" stop-color="#D9B575" stop-opacity="0.45"/>
+                <stop offset="100%" stop-color="#D9B575" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+
+            <!-- Garland segments (1..9) -->
+            <g class="garland-segments">
+              <g
+                v-for="seg in garlandSegments"
+                :key="seg.id"
+                class="garland-segment-group"
+                :class="{ 'is-lit': isSegmentLit(seg.id) }"
+              >
+                <!-- Subtle dark base wire -->
+                <path
+                  :d="seg.d"
+                  class="garland-wire-base"
+                />
+                <!-- Golden illuminated wire -->
+                <path
+                  :id="'garland-path-' + seg.id"
+                  :d="seg.d"
+                  class="garland-wire-lit"
+                />
+                <!-- Fairy light bulbs along this segment -->
+                <g
+                  v-for="(bulb, bIdx) in seg.bulbs"
+                  :key="bIdx"
+                  class="garland-bulb"
+                  :style="{ '--bulb-delay': ((seg.id * 3 + bIdx) * 0.37) + 's' }"
+                  :transform="'translate(' + bulb.x + ',' + bulb.y + ')'"
+                >
+                  <circle r="7.5" class="bulb-halo" fill="url(#bulbGlowGrad)"/>
+                  <circle r="2.2" class="bulb-core"/>
+                </g>
+              </g>
+            </g>
+
+            <!-- Traveling Golden Spark Orb (animated along SVG path on photo unlock) -->
+            <g
+              v-show="sparkState.active"
+              :transform="'translate(' + sparkState.x + ',' + sparkState.y + ')'"
+              class="garland-travel-spark"
+            >
+              <circle r="14" fill="url(#sparkOrbGrad)"/>
+              <circle r="3.4" fill="#FFF9EE"/>
+            </g>
+          </svg>
+
+          <!-- Crown Secret Golden Star Hit-Target (center: 200, 44 in 400x610) -->
+          <button
+            type="button"
+            class="star-hotspot"
+            :class="{ 'star-hotspot--finale': finaleUnlocked }"
+            data-testid="secret-star-btn"
+            :aria-label="content.ui.starLabel"
+            @click="openSecretStar"
+          >
+            <span class="star-twinkle-ring" aria-hidden="true"></span>
+          </button>
+
+          <!-- 8 Polaroid Photographs Hanging on the Tree Branches -->
+          <div class="tree-photos-layer">
+            <button
+              v-for="slot in photoSlots"
+              :key="slot.id"
+              type="button"
+              :ref="el => setPhotoCardRef(slot.id, el)"
+              class="polaroid-ornament"
+              :class="{
+                'is-locked': !isPhotoUnlocked(slot.id),
+                'is-available': isPhotoCurrentTarget(slot.id),
+                'is-viewed': isPhotoViewed(slot.id),
+                'is-nudged': nudgedTargetId === slot.id,
+                'is-shaking': shakingLockId === slot.id,
+                'is-hidden-for-zoom': activePhoto && activePhoto.id === slot.id && zoomHiddenOnTree
+              }"
+              :style="{
+                left: slot.leftPct + '%',
+                top: slot.topPct + '%',
+                '--card-tilt': slot.tilt + 'deg'
+              }"
+              :data-testid="'tree-photo-' + slot.id"
+              :aria-label="'Воспоминание ' + slot.id"
+              @click="handlePhotoCardClick(slot, $event)"
+            >
+              <!-- Delicate Golden Thread Hanger & Clip -->
+              <span class="polaroid-hanger" aria-hidden="true">
+                <svg viewBox="0 0 28 18" fill="none">
+                  <path d="M14 0L7 12M14 0L21 12" stroke="#D9B575" stroke-width="1.1" stroke-opacity="0.85"/>
+                  <circle cx="14" cy="1.6" r="1.6" fill="#FFE6A7"/>
+                  <rect x="10.5" y="10.5" width="7" height="5.5" rx="1.2" fill="#D9B575" stroke="#FFF9EE" stroke-width="0.5"/>
+                </svg>
+              </span>
+
+              <!-- Locked Card Back (Burgundy/Cream filigree + Golden SVG Padlock) -->
+              <span v-if="!isPhotoUnlocked(slot.id)" class="polaroid-back">
+                <span class="polaroid-back__filigree">
+                  <svg class="polaroid-lock-svg" viewBox="0 0 28 32" fill="none" aria-hidden="true">
+                    <defs>
+                      <linearGradient :id="'lockGrad' + slot.id" x1="4" y1="4" x2="24" y2="28" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#FFF9EE"/>
+                        <stop offset="45%" stop-color="#FFE6A7"/>
+                        <stop offset="100%" stop-color="#B98E4B"/>
+                      </linearGradient>
+                    </defs>
+                    <path d="M8.5 13.5V9.8C8.5 6.6 11 4 14 4C17 4 19.5 6.6 19.5 9.8V13.5"
+                          :stroke="'url(#lockGrad' + slot.id + ')'" stroke-width="2.1" stroke-linecap="round"/>
+                    <rect x="5.5" y="13.5" width="17" height="13.5" rx="3"
+                          :fill="'url(#lockGrad' + slot.id + ')'"/>
+                    <circle cx="14" cy="19.2" r="1.6" fill="#651E30"/>
+                    <path d="M14 20.4V23.2" stroke="#651E30" stroke-width="1.6" stroke-linecap="round"/>
+                  </svg>
+                </span>
+              </span>
+
+              <!-- Unlocked Polaroid Front (No dates, quotes, titles, or numbers!) -->
+              <span v-else class="polaroid-front">
+                <span class="polaroid-photo-window">
+                  <img
+                    v-if="!slot.isPlaceholder"
+                    :src="slot.url"
+                    alt=""
+                    class="polaroid-img"
+                    loading="eager"
+                    decoding="async"
+                    draggable="false"
+                  >
+                  <!-- Aesthetic Winter Romantic SVG Placeholder when real file is absent -->
+                  <svg
+                    v-else
+                    class="polaroid-placeholder-svg"
+                    viewBox="0 0 100 100"
+                    fill="none"
+                    aria-hidden="true"
+                    v-html="getPlaceholderSvgInner(slot.id)"
+                  ></svg>
+                </span>
+              </span>
+            </button>
+          </div>
+
+          <!-- 3 Interactive Gift Boxes Under the Tree -->
+          <div class="tree-gifts-layer">
+            <!-- Gift 1: Burgundy box with Gold ribbon -->
+            <button
+              type="button"
+              ref="giftBtn1Ref"
+              class="gift-box-btn gift-box-btn--1"
+              :class="{ 'is-opening': openingGiftId === 1 }"
+              data-testid="gift-btn-1"
+              :aria-label="content.ui.gift1Label"
+              @click="openGift(1, $event)"
+            >
+              <svg viewBox="0 0 96 96" fill="none" aria-hidden="true">
+                <ellipse cx="48" cy="86" rx="34" ry="6" fill="#080F19" opacity="0.5"/>
+                <rect x="20" y="38" width="56" height="47" rx="4" fill="#651E30" stroke="#8C2E45" stroke-width="0.8"/>
+                <rect x="43" y="38" width="10" height="47" fill="#D9B575"/>
+                <rect x="20" y="57" width="56" height="7.5" fill="#D9B575" opacity="0.92"/>
+                <path d="M24 42V79" stroke="#FFF9EE" stroke-width="1.3" stroke-linecap="round" opacity="0.22"/>
+                <g class="gift-svg-lid">
+                  <rect x="16" y="28" width="64" height="11" rx="3" fill="#7D263C" stroke="#D9B575" stroke-width="0.6" stroke-opacity="0.5"/>
+                  <rect x="42.5" y="28" width="11" height="11" fill="#FFE6A7"/>
+                  <path d="M48 28C39 15 25 17 29.5 25.5C31.5 29 41.5 28 48 28Z" fill="#D9B575"/>
+                  <path d="M48 28C57 15 71 17 66.5 25.5C64.5 29 54.5 28 48 28Z" fill="#FFE6A7"/>
+                  <circle cx="48" cy="27.5" r="3.6" fill="#FFF9EE"/>
+                </g>
+              </svg>
+            </button>
+
+            <!-- Gift 2: Gold box with Burgundy ribbon -->
+            <button
+              type="button"
+              ref="giftBtn2Ref"
+              class="gift-box-btn gift-box-btn--2"
+              :class="{ 'is-opening': openingGiftId === 2 }"
+              data-testid="gift-btn-2"
+              :aria-label="content.ui.gift2Label"
+              @click="openGift(2, $event)"
+            >
+              <svg viewBox="0 0 104 96" fill="none" aria-hidden="true">
+                <ellipse cx="52" cy="88" rx="38" ry="6" fill="#080F19" opacity="0.5"/>
+                <rect x="20" y="42" width="64" height="45" rx="4" fill="#D9B575" stroke="#FFE6A7" stroke-width="0.9"/>
+                <rect x="47" y="42" width="10" height="45" fill="#651E30"/>
+                <rect x="20" y="61" width="64" height="7.5" fill="#651E30" opacity="0.94"/>
+                <path d="M24 46V81" stroke="#FFF9EE" stroke-width="1.5" stroke-linecap="round" opacity="0.48"/>
+                <g class="gift-svg-lid">
+                  <rect x="16" y="32" width="72" height="11" rx="3" fill="#E9C98B" stroke="#FFF9EE" stroke-width="0.7" stroke-opacity="0.6"/>
+                  <rect x="46.5" y="32" width="11" height="11" fill="#7D263C"/>
+                  <path d="M52 32C42 19 28 21 32.5 29.5C34.5 33 44.5 32 52 32Z" fill="#651E30"/>
+                  <path d="M52 32C62 19 76 21 71.5 29.5C69.5 33 59.5 32 52 32Z" fill="#852940"/>
+                  <circle cx="52" cy="31.5" r="3.8" fill="#9E3550"/>
+                </g>
+              </svg>
+            </button>
+
+            <!-- Gift 3: Dark Green box with Cream ribbon -->
+            <button
+              type="button"
+              ref="giftBtn3Ref"
+              class="gift-box-btn gift-box-btn--3"
+              :class="{ 'is-opening': openingGiftId === 3 }"
+              data-testid="gift-btn-3"
+              :aria-label="content.ui.gift3Label"
+              @click="openGift(3, $event)"
+            >
+              <svg viewBox="0 0 96 96" fill="none" aria-hidden="true">
+                <ellipse cx="48" cy="86" rx="34" ry="6" fill="#080F19" opacity="0.5"/>
+                <rect x="20" y="38" width="56" height="47" rx="4" fill="#1D4D38" stroke="#387B55" stroke-width="0.9"/>
+                <rect x="43" y="38" width="10" height="47" fill="#F6E9D6"/>
+                <rect x="20" y="57" width="56" height="7.5" fill="#F6E9D6" opacity="0.94"/>
+                <path d="M24 42V79" stroke="#FFF9EE" stroke-width="1.3" stroke-linecap="round" opacity="0.25"/>
+                <g class="gift-svg-lid">
+                  <rect x="16" y="28" width="64" height="11" rx="3" fill="#286448" stroke="#F6E9D6" stroke-width="0.5" stroke-opacity="0.45"/>
+                  <rect x="42.5" y="28" width="11" height="11" fill="#FFF9EE"/>
+                  <path d="M48 28C39 15 25 17 29.5 25.5C31.5 29 41.5 28 48 28Z" fill="#F6E9D6"/>
+                  <path d="M48 28C57 15 71 17 66.5 25.5C64.5 29 54.5 28 48 28Z" fill="#FFF9EE"/>
+                  <circle cx="48" cy="27.5" r="3.6" fill="#D9B575"/>
+                </g>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- BOTTOM-LEFT FLOATING CONTROLS: Music Toggle (+ Reopen Envelope Badge once unlocked) -->
+      <div class="corner-controls corner-controls--left">
+        <button
+          type="button"
+          class="floating-icon-btn music-btn"
+          :class="{ 'is-playing': musicPlaying, 'is-unavailable': !audioAvailable }"
+          data-testid="music-toggle-btn"
+          :aria-label="musicPlaying ? content.ui.musicOnLabel : content.ui.musicOffLabel"
+          @click="toggleMusic"
+        >
+          <span class="music-waves" aria-hidden="true">
+            <span class="music-bar music-bar--1"></span>
+            <span class="music-bar music-bar--2"></span>
+            <span class="music-bar music-bar--3"></span>
+            <span class="music-bar music-bar--4"></span>
+          </span>
+        </button>
+
+        <!-- Persistent Miniature Envelope Button after Finale unlocked -->
+        <transition name="pop-soft">
+          <button
+            v-if="finaleUnlocked && !envelopeModalOpen"
+            type="button"
+            class="floating-icon-btn envelope-shortcut-btn"
+            data-testid="reopen-envelope-btn"
+            :aria-label="content.ui.envelopeOpenLabel"
+            @click="reopenFinalEnvelope"
+          >
+            <img
+              src="./static/images/envelope.svg"
+              alt=""
+              class="envelope-mini-img"
+              draggable="false"
+            >
+          </button>
+        </transition>
+      </div>
+
+      <!-- BOTTOM-RIGHT FLOATING CONTROL: Interactive Photo Album -->
+      <div class="corner-controls corner-controls--right">
+        <button
+          type="button"
+          class="floating-icon-btn album-trigger-btn"
+          data-testid="album-open-btn"
+          :aria-label="content.ui.albumOpenLabel"
+          @click="openAlbum"
+        >
+          <img
+            src="./static/images/album.svg"
+            alt=""
+            class="album-icon-img"
+            draggable="false"
+          >
+          <span v-if="viewedIds.length > 0" class="album-progress-dot" aria-hidden="true"></span>
+        </button>
+      </div>
+    </main>
+
+    <!-- =========================================================
+         3. FULL-SCREEN PHOTO ZOOM OVERLAY (No captions/dates/quotes)
+         ========================================================= -->
+    <div
+      v-if="activePhoto"
+      ref="photoOverlayRef"
+      class="modal-backdrop photo-zoom-backdrop"
+      data-testid="photo-zoom-modal"
+      role="dialog"
+      aria-modal="true"
+      @click.self="closeActivePhoto"
+    >
+      <button
+        type="button"
+        class="modal-close-btn photo-zoom-close"
+        data-testid="photo-zoom-close"
+        :aria-label="content.ui.closeLabel"
+        @click="closeActivePhoto"
+      >
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </button>
+
+      <div
+        ref="zoomCardRef"
+        class="photo-zoom-polaroid"
+        :style="zoomDragStyle"
+        @pointerdown="onPhotoSwipeStart"
+        @pointermove="onPhotoSwipeMove"
+        @pointerup="onPhotoSwipeEnd"
+        @pointercancel="onPhotoSwipeEnd"
+      >
+        <div class="photo-zoom-frame">
+          <img
+            v-if="!activePhoto.isPlaceholder"
+            :src="activePhoto.url"
+            alt=""
+            class="photo-zoom-img"
+            draggable="false"
+          >
+          <svg
+            v-else
+            class="photo-zoom-placeholder"
+            viewBox="0 0 100 100"
+            fill="none"
+            aria-hidden="true"
+            v-html="getPlaceholderSvgInner(activePhoto.id)"
+          ></svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         4. INTERACTIVE PHOTO ALBUM ("Наша история · Том I · 2026")
+         ========================================================= -->
+    <transition name="modal-fade">
+      <div
+        v-if="albumOpen"
+        class="modal-backdrop album-backdrop"
+        data-testid="album-modal"
+        role="dialog"
+        aria-modal="true"
+        @click.self="closeAlbum"
+      >
+        <div
+          class="album-book-shell"
+          @pointerdown="onAlbumSwipeStart"
+          @pointerup="onAlbumSwipeEnd"
+        >
+          <button
+            type="button"
+            class="modal-close-btn album-close-btn"
+            data-testid="album-close-btn"
+            :aria-label="content.ui.closeLabel"
+            @click="closeAlbum"
+          >
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </button>
+
+          <!-- COVER STATE (step === 0) -->
+          <transition :name="albumFlipDirection" mode="out-in">
+            <div
+              v-if="albumStep === 0"
+              key="album-cover"
+              class="album-cover-card"
+              data-testid="album-cover"
+              @click="albumNext"
+            >
+              <div class="album-cover-spine"></div>
+              <div class="album-cover-frame">
+                <span class="album-corner album-corner--tl"></span>
+                <span class="album-corner album-corner--tr"></span>
+                <span class="album-corner album-corner--bl"></span>
+                <span class="album-corner album-corner--br"></span>
+
+                <p class="album-cover-volume">[[ content.album.coverVolume ]]</p>
+                <h2 class="album-cover-title">[[ content.album.coverTitle ]]</h2>
+                <div class="album-cover-emblem" aria-hidden="true">
+                  <svg viewBox="0 0 36 36" fill="none">
+                    <path d="M18 30C17.5 30 17 29.8 16.5 29.4C10.5 24.3 6 19.6 6 13.5C6 9.4 9.2 6.2 13.2 6.2C15.5 6.2 17.3 7.3 18 8.9C18.7 7.3 20.5 6.2 22.8 6.2C26.8 6.2 30 9.4 30 13.5C30 19.6 25.5 24.3 19.5 29.4C19 29.8 18.5 30 18 30Z"
+                          fill="#D9B575"/>
+                  </svg>
+                </div>
+                <p class="album-cover-year">[[ content.album.coverYear ]]</p>
+              </div>
+            </div>
+
+            <!-- OPEN BOOK PAGES (Single page on mobile, Two-page spread on desktop) -->
+            <div
+              v-else
+              :key="'album-step-' + albumStep"
+              class="album-open-book"
+              :class="{ 'album-open-book--spread': isDesktopAlbum && currentAlbumPages.length === 2 }"
+              data-testid="album-pages"
+            >
+              <div
+                v-for="page in currentAlbumPages"
+                :key="page.pageNumber"
+                class="album-paper-page"
+                :data-testid="'album-page-' + page.pageNumber"
+              >
+                <!-- 9th Page (Only exists after all 8 photos are viewed!) -->
+                <div v-if="page.isFuturePage" class="album-future-page" data-testid="album-page-9-future">
+                  <div class="album-empty-polaroid">
+                    <div class="album-empty-window">
+                      <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                        <path d="M24 10L26.5 19.5L36 22L26.5 24.5L24 34L21.5 24.5L12 22L21.5 19.5Z"
+                              stroke="#D9B575" stroke-width="1.3" fill="#FFE6A7" fill-opacity="0.25"/>
+                      </svg>
+                    </div>
+                  </div>
+                  <p class="album-future-caption">[[ content.album.futureCaption ]]</p>
+                  <p class="album-future-subtitle">[[ content.album.futureSubtitle ]]</p>
+                </div>
+
+                <!-- Pages 1..8: Synchronized strictly with viewedIds -->
+                <div v-else class="album-memory-page">
+                  <!-- Viewed Photo -->
+                  <div v-if="page.isViewed" class="album-viewed-polaroid" data-testid="album-viewed-photo">
+                    <div class="album-photo-corners">
+                      <img
+                        v-if="!page.slot.isPlaceholder"
+                        :src="page.slot.url"
+                        alt=""
+                        class="album-photo-img"
+                        draggable="false"
+                      >
+                      <svg
+                        v-else
+                        class="album-photo-placeholder"
+                        viewBox="0 0 100 100"
+                        fill="none"
+                        aria-hidden="true"
+                        v-html="getPlaceholderSvgInner(page.slot.id)"
+                      ></svg>
+                    </div>
+                  </div>
+
+                  <!-- Locked / Unviewed Page (Strictly hidden!) -->
+                  <div v-else class="album-locked-slot" data-testid="album-locked-photo">
+                    <div class="album-locked-frame">
+                      <svg class="album-lock-icon" viewBox="0 0 32 36" fill="none" aria-hidden="true">
+                        <path d="M10 15V11C10 7.4 12.7 4.5 16 4.5C19.3 4.5 22 7.4 22 11V15"
+                              stroke="#B99252" stroke-width="2" stroke-linecap="round"/>
+                        <rect x="7" y="15" width="18" height="14.5" rx="3" fill="#D9B575" fill-opacity="0.35" stroke="#B99252" stroke-width="1.4"/>
+                        <circle cx="16" cy="21.5" r="1.6" fill="#651E30"/>
+                      </svg>
+                      <p class="album-locked-hint">[[ content.album.lockedHint ]]</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </transition>
+
+          <!-- Album Navigation Controls -->
+          <div class="album-nav-bar">
+            <button
+              type="button"
+              class="modal-nav-btn"
+              data-testid="album-prev-btn"
+              :disabled="albumStep <= 0"
+              :aria-label="content.ui.prevLabel"
+              @click="albumPrev"
+            >
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M15 6L9 12L15 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+
+            <div class="album-dots" aria-hidden="true">
+              <span
+                v-for="idx in (maxAlbumStep + 1)"
+                :key="idx"
+                class="nav-dot"
+                :class="{ 'is-active': albumStep === (idx - 1) }"
+              ></span>
+            </div>
+
+            <button
+              type="button"
+              class="modal-nav-btn"
+              data-testid="album-next-btn"
+              :disabled="albumStep >= maxAlbumStep"
+              :aria-label="content.ui.nextLabel"
+              @click="albumNext"
+            >
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M9 6L15 12L9 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </transition>
+
+    <!-- =========================================================
+         5. GIFT 1 MODAL — "10 причин, почему я тебя люблю"
+         ========================================================= -->
+    <transition name="modal-fade">
+      <div
+        v-if="activeGiftModal === 1"
+        class="modal-backdrop"
+        data-testid="gift-modal-1"
+        role="dialog"
+        aria-modal="true"
+        @click.self="closeGiftModal"
+      >
+        <div
+          class="romantic-modal romantic-modal--burgundy"
+          @pointerdown="onDeckSwipeStart"
+          @pointerup="onDeckSwipeEnd($event, 'reasons')"
+        >
+          <button
+            type="button"
+            class="modal-close-btn"
+            data-testid="gift-modal-close"
+            :aria-label="content.ui.closeLabel"
+            @click="closeGiftModal"
+          >
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </button>
+
+          <h2 class="modal-heading">[[ content.gifts.reasons.title ]]</h2>
+
+          <div class="reason-card-stage">
+            <transition :name="reasonSlideDir" mode="out-in">
+              <div
+                :key="reasonIndex"
+                class="reason-card"
+                :class="{ 'reason-card--final': reasonIndex === content.gifts.reasons.items.length - 1 }"
+              >
+                <span class="reason-ornament-top" aria-hidden="true">
+                  <svg viewBox="0 0 60 12" fill="none">
+                    <path d="M2 6H22M38 6H58" stroke="#D9B575" stroke-width="0.9" stroke-opacity="0.6"/>
+                    <path d="M30 2L32.5 6L30 10L27.5 6Z" fill="#D9B575"/>
+                  </svg>
+                </span>
+
+                <p class="reason-text" data-testid="reason-text">
+                  [[ content.gifts.reasons.items[reasonIndex] ]]
+                </p>
+
+                <!-- Special animated heart on the 10th reason -->
+                <div
+                  v-if="reasonIndex === content.gifts.reasons.items.length - 1"
+                  class="reason-final-heart"
+                  data-testid="reason-final-heart"
+                  aria-hidden="true"
+                >
+                  <svg viewBox="0 0 40 40" fill="none">
+                    <path d="M20 34C19.4 34 18.8 33.8 18.3 33.3C11.5 27.6 6 22.3 6 15.3C6 10.6 9.6 7 14.2 7C16.8 7 18.9 8.3 20 10.1C21.1 8.3 23.2 7 25.8 7C30.4 7 34 10.6 34 15.3C34 22.3 28.5 27.6 21.7 33.3C21.2 33.8 20.6 34 20 34Z"
+                          fill="#D9B575"/>
+                  </svg>
+                </div>
+              </div>
+            </transition>
+          </div>
+
+          <!-- Progress indicator & Prev/Next controls -->
+          <div class="deck-controls">
+            <button
+              type="button"
+              class="modal-nav-btn"
+              data-testid="reason-prev-btn"
+              :disabled="reasonIndex <= 0"
+              :aria-label="content.ui.prevLabel"
+              @click="prevReason"
+            >
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M15 6L9 12L15 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+
+            <div class="progress-track-wrap">
+              <div class="progress-dots">
+                <span
+                  v-for="(_, idx) in content.gifts.reasons.items"
+                  :key="idx"
+                  class="nav-dot"
+                  :class="{ 'is-active': idx === reasonIndex }"
+                ></span>
+              </div>
+              <span class="progress-fraction">[[ reasonIndex + 1 ]] / [[ content.gifts.reasons.items.length ]]</span>
+            </div>
+
+            <button
+              type="button"
+              class="modal-nav-btn"
+              data-testid="reason-next-btn"
+              :disabled="reasonIndex >= content.gifts.reasons.items.length - 1"
+              :aria-label="content.ui.nextLabel"
+              @click="nextReason"
+            >
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M9 6L15 12L9 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </transition>
+
+    <!-- =========================================================
+         6. GIFT 2 MODAL — "Что я хочу сделать вместе с тобой в 2027 году"
+         ========================================================= -->
+    <transition name="modal-fade">
+      <div
+        v-if="activeGiftModal === 2"
+        class="modal-backdrop"
+        data-testid="gift-modal-2"
+        role="dialog"
+        aria-modal="true"
+        @click.self="closeGiftModal"
+      >
+        <div
+          class="romantic-modal romantic-modal--gold"
+          @pointerdown="onDeckSwipeStart"
+          @pointerup="onDeckSwipeEnd($event, 'wishes')"
+        >
+          <button
+            type="button"
+            class="modal-close-btn"
+            data-testid="gift-modal-close"
+            :aria-label="content.ui.closeLabel"
+            @click="closeGiftModal"
+          >
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </button>
+
+          <h2 class="modal-heading">[[ content.gifts.wishes2027.title ]]</h2>
+
+          <div class="notebook-card-stage">
+            <transition :name="wishSlideDir" mode="out-in">
+              <div :key="wishIndex" class="notebook-postcard">
+                <div class="notebook-postcard__holes" aria-hidden="true">
+                  <span v-for="h in 5" :key="h"></span>
+                </div>
+                <div class="notebook-postcard__stamp" aria-hidden="true">2027</div>
+                <p class="notebook-wish-text" data-testid="wish-text">
+                  [[ content.gifts.wishes2027.items[wishIndex] ]]
+                </p>
+                <div class="notebook-sprig" aria-hidden="true">
+                  <svg viewBox="0 0 48 18" fill="none">
+                    <path d="M4 12C18 9 30 9 44 12" stroke="#20543D" stroke-width="1.4" stroke-linecap="round"/>
+                    <path d="M14 10L9 5M22 9.5L17 4.5M30 9.5L35 4.5M18 10.5L13 15M27 10.5L32 15" stroke="#2D6B4A" stroke-width="1.3" stroke-linecap="round"/>
+                    <circle cx="24" cy="9.5" r="1.8" fill="#651E30"/>
+                  </svg>
+                </div>
+              </div>
+            </transition>
+          </div>
+
+          <div class="deck-controls">
+            <button
+              type="button"
+              class="modal-nav-btn"
+              data-testid="wish-prev-btn"
+              :disabled="wishIndex <= 0"
+              :aria-label="content.ui.prevLabel"
+              @click="prevWish"
+            >
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M15 6L9 12L15 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+
+            <div class="progress-track-wrap">
+              <div class="progress-dots">
+                <span
+                  v-for="(_, idx) in content.gifts.wishes2027.items"
+                  :key="idx"
+                  class="nav-dot"
+                  :class="{ 'is-active': idx === wishIndex }"
+                ></span>
+              </div>
+              <span class="progress-fraction">[[ wishIndex + 1 ]] / [[ content.gifts.wishes2027.items.length ]]</span>
+            </div>
+
+            <button
+              type="button"
+              class="modal-nav-btn"
+              data-testid="wish-next-btn"
+              :disabled="wishIndex >= content.gifts.wishes2027.items.length - 1"
+              :aria-label="content.ui.nextLabel"
+              @click="nextWish"
+            >
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M9 6L15 12L9 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </transition>
+
+    <!-- =========================================================
+         7. GIFT 3 MODAL — "С того самого дня…" (Days since 17.06.2026)
+         ========================================================= -->
+    <transition name="modal-fade">
+      <div
+        v-if="activeGiftModal === 3"
+        class="modal-backdrop"
+        data-testid="gift-modal-3"
+        role="dialog"
+        aria-modal="true"
+        @click.self="closeGiftModal"
+      >
+        <div class="romantic-modal romantic-modal--pine">
+          <button
+            type="button"
+            class="modal-close-btn"
+            data-testid="gift-modal-close"
+            :aria-label="content.ui.closeLabel"
+            @click="closeGiftModal"
+          >
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </button>
+
+          <h2 class="modal-heading">[[ content.gifts.ourTime.title ]]</h2>
+
+          <!-- Animated Golden Heart Emblem -->
+          <div class="time-heart-emblem" aria-hidden="true">
+            <span class="time-heart-ring time-heart-ring--1"></span>
+            <span class="time-heart-ring time-heart-ring--2"></span>
+            <svg class="time-heart-svg" viewBox="0 0 64 64" fill="none">
+              <defs>
+                <linearGradient id="timeHeartGrad" x1="12" y1="10" x2="52" y2="56" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#FFF9EE"/>
+                  <stop offset="40%" stop-color="#FFE6A7"/>
+                  <stop offset="100%" stop-color="#B88E4A"/>
+                </linearGradient>
+              </defs>
+              <path d="M32 53C31.2 53 30.3 52.6 29.6 52C19.2 43.2 11 35.1 11 24.4C11 17.3 16.5 11.8 23.4 11.8C27.3 11.8 30.5 13.7 32 16.5C33.5 13.7 36.7 11.8 40.6 11.8C47.5 11.8 53 17.3 53 24.4C53 35.1 44.8 43.2 34.4 52C33.7 52.6 32.8 53 32 53Z"
+                    fill="url(#timeHeartGrad)"/>
+            </svg>
+          </div>
+
+          <p class="our-time-sentence" data-testid="our-time-sentence">
+            [[ content.gifts.ourTime.prefix ]]
+            <strong class="our-time-days-num">[[ daysTogether.count ]]</strong>
+            [[ daysTogether.unit ]][[ content.gifts.ourTime.suffix ]]
+          </p>
+
+          <p class="our-time-eternity">[[ content.gifts.ourTime.eternity ]]</p>
+        </div>
+      </div>
+    </transition>
+
+    <!-- =========================================================
+         8. SECRET STAR OVERLAY ("одна." — exact lowercase + period, nothing else)
+         ========================================================= -->
+    <transition name="star-sky-fade">
+      <div
+        v-if="secretStarOpen"
+        class="modal-backdrop secret-star-backdrop"
+        data-testid="secret-star-modal"
+        role="dialog"
+        aria-modal="true"
+        @click.self="closeSecretStar"
+      >
+        <div class="secret-starfield" aria-hidden="true">
+          <span
+            v-for="s in secretStarsList"
+            :key="s.id"
+            class="secret-twinkle-dot"
+            :style="{
+              left: s.x + '%',
+              top: s.y + '%',
+              width: s.size + 'px',
+              height: s.size + 'px',
+              '--tw-delay': s.delay + 's'
+            }"
+          ></span>
+
+          <!-- Shooting star -->
+          <span
+            v-if="shootingStarActive"
+            class="shooting-star-streak"
+          ></span>
+        </div>
+
+        <button
+          type="button"
+          class="modal-close-btn secret-star-close"
+          data-testid="secret-star-close"
+          :aria-label="content.ui.closeLabel"
+          @click="closeSecretStar"
+        >
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </button>
+
+        <p
+          v-show="secretWordVisible"
+          ref="secretWordRef"
+          class="secret-star-word"
+          data-testid="secret-star-word"
+        >[[ content.secretStar.word ]]</p>
+      </div>
+    </transition>
+
+    <!-- =========================================================
+         9. FINAL ENVELOPE & NEW YEAR LETTER
+         ========================================================= -->
+    <transition name="modal-fade">
+      <div
+        v-if="envelopeModalOpen"
+        class="modal-backdrop envelope-backdrop"
+        data-testid="final-envelope-modal"
+        role="dialog"
+        aria-modal="true"
+        @click.self="closeEnvelopeModal"
+      >
+        <button
+          type="button"
+          class="modal-close-btn envelope-close-btn"
+          data-testid="envelope-close-btn"
+          :aria-label="content.ui.closeLabel"
+          @click="closeEnvelopeModal"
+        >
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </button>
+
+        <!-- Closed / Opening Interactive Envelope -->
+        <transition name="envelope-swap" mode="out-in">
+          <button
+            v-if="!letterOpened"
+            key="sealed-envelope"
+            type="button"
+            class="sealed-envelope-card"
+            :class="{ 'is-unsealing': envelopeUnsealing }"
+            data-testid="sealed-envelope-btn"
+            @click="openLetterFromEnvelope"
+          >
+            <img
+              src="./static/images/envelope.svg"
+              alt=""
+              class="sealed-envelope-svg"
+              draggable="false"
+            >
+            <span class="sealed-envelope-label">[[ content.envelope.coverLabel ]]</span>
+          </button>
+
+          <!-- Unfolded Handwritten Cream Paper Letter -->
+          <article
+            v-else
+            key="unfolded-letter"
+            class="handwritten-letter-card"
+            data-testid="final-letter-card"
+          >
+            <div class="letter-inner-frame">
+              <div class="letter-pine-header" aria-hidden="true">
+                <svg viewBox="0 0 90 22" fill="none">
+                  <path d="M8 15C30 9 60 9 82 15" stroke="#20543D" stroke-width="1.6" stroke-linecap="round"/>
+                  <path d="M26 12L18 6M36 10.5L29 5M54 10.5L61 5M64 12L72 6M31 12L23 18M59 12L67 18"
+                        stroke="#2D6B4A" stroke-width="1.5" stroke-linecap="round"/>
+                  <circle cx="45" cy="10.5" r="3" fill="#651E30"/>
+                  <circle cx="40" cy="11" r="1.8" fill="#D9B575"/>
+                  <circle cx="50" cy="11" r="1.8" fill="#D9B575"/>
+                </svg>
+              </div>
+
+              <div class="letter-scroll-area">
+                <p class="letter-greeting">[[ content.envelope.greeting ]]</p>
+                <p class="letter-body">[[ content.envelope.body ]]</p>
+                <p class="letter-closing">[[ content.envelope.closing ]]</p>
+                <p class="letter-signature">[[ content.envelope.signature ]]</p>
+              </div>
+            </div>
+          </article>
+        </transition>
+      </div>
+    </transition>
+
+  </div>
+
+  <!-- Server-hydrated state JSON (Zero Jinja2 / Vue syntax collision) -->
+  <script id="initial-state" type="application/json">{"content": {"meta": {"pageTitle": "Для Марии ♡", "boyfriendName": "Нурасыл", "girlfriendName": "Мария", "coupleTitle": "Нурасыл & Мария", "headerYear": "2026 — ", "headerInfinity": "∞", "meetingDate": "2026-06-17", "timezone": "Asia/Almaty", "totalPhotos": 8, "storageKey": "nurasyl_maria_2026_progress_v1"}, "intro": {"questionLine1": "Мария,", "questionLine2": "ты меня любишь?", "buttonLeft": "Да", "buttonRight": "Да", "hint": "Других вариантов нет :)", "acceptedText": "Я так и знал ❤️"}, "infinity": {"message": "Я люблю тебя и буду любить всегда"}, "secretStar": {"word": "одна."}, "album": {"coverTitle": "Наша история", "coverVolume": "Том I", "coverYear": "2026", "lockedHint": "Воспоминание ещё ждёт своего часа на ёлке", "futureCaption": "Здесь будет наша первая фотография 2027 года", "futureSubtitle": "Продолжение следует…"}, "gifts": {"reasons": {"title": "10 причин, почему я тебя люблю", "items": ["Ты мой самый близкий человек, которому я доверяю абсолютно всё.", "Ты самая прекрасная, красивая и милая девушка в мире.", "Ты самая добрая и заботливая.", "За то, что у нас похожее чувство юмора и мы можем вместе смеяться над любыми пустяками.", "Ты у меня самая преданная.", "Даже когда мы ссоримся, ты не перестаёшь любить меня. И когда всё заканчивается, заканчивается хорошо)", "С тобой не заскучаешь.", "За то, что мы всегда проводим время вместе, когда нам грустно или весело.", "Ты особенная. Мы были суждены друг другу.", "И просто потому, что ты мой боссик ❤️"]}, "wishes2027": {"title": "Что я хочу сделать вместе с тобой в 2027 году", "items": ["Провести всё лето вместе, засыпать в обнимку и просыпаться, любуясь тем, как ты спишь.", "Больше гулять вместе.", "Приходить домой и рассказывать друг другу, как прошёл наш день.", "Вместе готовить.", "Вместе бухать.", "Быть всегда вместе."]}, "ourTime": {"title": "С того самого дня…", "prefix": "Уже", "suffix": ", как ты появилась в моей жизни.", "units": ["день", "дня", "дней"], "eternity": "И впереди ещё целая вечность."}}, "envelope": {"coverLabel": "Для моей Марии", "greeting": "Моя любимая,", "body": "Я люблю тебя больше жизни и желаю, чтобы в новом году ты хорошо училась, чтобы у тебя не было проблем со здоровьем, чтобы тебя окружали только хорошие люди и чтобы ты была счастлива.", "closing": "С Новым годом, моя любимая!", "signature": "Твой Нурасыл ❤️"}, "ui": {"musicOnLabel": "Выключить музыку", "musicOffLabel": "Включить музыку", "albumOpenLabel": "Открыть фотоальбом", "envelopeOpenLabel": "Открыть новогоднее письмо", "closeLabel": "Закрыть", "prevLabel": "Назад", "nextLabel": "Далее", "gift1Label": "Первый подарок", "gift2Label": "Второй подарок", "gift3Label": "Третий подарок", "starLabel": "Золотая звезда"}, "audio": {"src": "./static/audio/music.mp3", "initialVolume": 0.13, "duckedVolume": 0.045}}, "photos": [{"id": 1, "isPlaceholder": true, "filename": null, "url": null}, {"id": 2, "isPlaceholder": true, "filename": null, "url": null}, {"id": 3, "isPlaceholder": true, "filename": null, "url": null}, {"id": 4, "isPlaceholder": true, "filename": null, "url": null}, {"id": 5, "isPlaceholder": true, "filename": null, "url": null}, {"id": 6, "isPlaceholder": true, "filename": null, "url": null}, {"id": 7, "isPlaceholder": true, "filename": null, "url": null}, {"id": 8, "isPlaceholder": true, "filename": null, "url": null}], "audio": {"src": "./static/audio/music.mp3", "initialVolume": 0.13, "duckedVolume": 0.045, "available": false, "url": null}}</script>
+
+  <!-- Local Vendor Libraries (No CDN or Node.js required) -->
+  <script src="./static/vendor/vue.global.prod.js"></script>
+  <script src="./static/vendor/gsap.min.js"></script>
+
+  <!-- Application Modules -->
+  <script src="./static/js/snow.js"></script>
+  <script src="./static/js/audio.js"></script>
+  <script src="./static/js/animations.js"></script>
+  <script src="./static/js/gallery.js"></script>
+  <script src="./static/js/album.js"></script>
+  <script src="./static/js/app.js"></script>
+</body>
+</html>

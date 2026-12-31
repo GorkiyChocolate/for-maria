@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 96" fill="none">
+  <defs>
+    <!-- Gift 1: Burgundy box with Gold ribbon -->
+    <linearGradient id="g1Box" x1="18" y1="36" x2="78" y2="88" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7E273D"/>
+      <stop offset="55%" stop-color="#651E30"/>
+      <stop offset="100%" stop-color="#42111D"/>
+    </linearGradient>
+    <linearGradient id="g1Lid" x1="14" y1="24" x2="82" y2="38" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8D2E46"/>
+      <stop offset="100%" stop-color="#581828"/>
+    </linearGradient>
+    <linearGradient id="goldRibbon" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFF9EE"/>
+      <stop offset="35%" stop-color="#FFE6A7"/>
+      <stop offset="75%" stop-color="#D9B575"/>
+      <stop offset="100%" stop-color="#9E783B"/>
+    </linearGradient>
+
+    <!-- Gift 2: Gold box with Burgundy ribbon -->
+    <linearGradient id="g2Box" x1="115" y1="40" x2="185" y2="90" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F2D59B"/>
+      <stop offset="50%" stop-color="#D9B575"/>
+      <stop offset="100%" stop-color="#A17B3D"/>
+    </linearGradient>
+    <linearGradient id="g2Lid" x1="112" y1="28" x2="188" y2="42" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFE6A7"/>
+      <stop offset="100%" stop-color="#B99252"/>
+    </linearGradient>
+    <linearGradient id="burgundyRibbon" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#96324B"/>
+      <stop offset="55%" stop-color="#651E30"/>
+      <stop offset="100%" stop-color="#3E101C"/>
+    </linearGradient>
+
+    <!-- Gift 3: Dark Pine Green box with Cream ribbon -->
+    <linearGradient id="g3Box" x1="222" y1="36" x2="282" y2="88" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2D6B4A"/>
+      <stop offset="50%" stop-color="#20543D"/>
+      <stop offset="100%" stop-color="#123124"/>
+    </linearGradient>
+    <linearGradient id="g3Lid" x1="218" y1="24" x2="286" y2="38" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#387B55"/>
+      <stop offset="100%" stop-color="#153F30"/>
+    </linearGradient>
+    <linearGradient id="creamRibbon" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFF9EE"/>
+      <stop offset="60%" stop-color="#F6E9D6"/>
+      <stop offset="100%" stop-color="#D5C2A5"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Gift 1: Burgundy + Gold -->
+  <g id="gift-burgundy">
+    <ellipse cx="48" cy="87" rx="33" ry="6" fill="#080F19" opacity="0.45"/>
+    <rect x="20" y="36" width="56" height="49" rx="4" fill="url(#g1Box)"/>
+    <rect x="43" y="36" width="10" height="49" fill="url(#goldRibbon)"/>
+    <rect x="20" y="56" width="56" height="8" fill="url(#goldRibbon)" opacity="0.92"/>
+    <path d="M23 40V80" stroke="#FFF9EE" stroke-width="1.2" stroke-linecap="round" opacity="0.22"/>
+    <!-- Lid + Bow -->
+    <g id="gift-1-lid">
+      <rect x="17" y="27" width="62" height="11" rx="3" fill="url(#g1Lid)"/>
+      <rect x="42.5" y="27" width="11" height="11" fill="url(#goldRibbon)"/>
+      <path d="M48 27C40 15 27 17 31 25C33 28 42 27 48 27Z" fill="url(#goldRibbon)"/>
+      <path d="M48 27C56 15 69 17 65 25C63 28 54 27 48 27Z" fill="url(#goldRibbon)"/>
+      <circle cx="48" cy="26.5" r="3.5" fill="#FFE6A7"/>
+    </g>
+  </g>
+
+  <!-- Gift 2: Gold + Burgundy -->
+  <g id="gift-gold">
+    <ellipse cx="150" cy="89" rx="36" ry="6" fill="#080F19" opacity="0.45"/>
+    <rect x="118" y="42" width="64" height="45" rx="4" fill="url(#g2Box)"/>
+    <rect x="145" y="42" width="10" height="45" fill="url(#burgundyRibbon)"/>
+    <rect x="118" y="61" width="64" height="7.5" fill="url(#burgundyRibbon)" opacity="0.92"/>
+    <path d="M122 46V82" stroke="#FFF9EE" stroke-width="1.4" stroke-linecap="round" opacity="0.45"/>
+    <!-- Lid + Bow -->
+    <g id="gift-2-lid">
+      <rect x="115" y="33" width="70" height="11" rx="3" fill="url(#g2Lid)"/>
+      <rect x="144.5" y="33" width="11" height="11" fill="url(#burgundyRibbon)"/>
+      <path d="M150 33C141 20 127 22 131 30.5C133 34 143 33 150 33Z" fill="url(#burgundyRibbon)"/>
+      <path d="M150 33C159 20 173 22 169 30.5C167 34 157 33 150 33Z" fill="url(#burgundyRibbon)"/>
+      <circle cx="150" cy="32.5" r="3.6" fill="#8C2B43"/>
+    </g>
+  </g>
+
+  <!-- Gift 3: Dark Green + Cream -->
+  <g id="gift-green">
+    <ellipse cx="252" cy="87" rx="33" ry="6" fill="#080F19" opacity="0.45"/>
+    <rect x="224" y="36" width="56" height="49" rx="4" fill="url(#g3Box)"/>
+    <rect x="247" y="36" width="10" height="49" fill="url(#creamRibbon)"/>
+    <rect x="224" y="56" width="56" height="8" fill="url(#creamRibbon)" opacity="0.92"/>
+    <path d="M227 40V80" stroke="#FFF9EE" stroke-width="1.2" stroke-linecap="round" opacity="0.24"/>
+    <!-- Lid + Bow -->
+    <g id="gift-3-lid">
+      <rect x="221" y="27" width="62" height="11" rx="3" fill="url(#g3Lid)"/>
+      <rect x="246.5" y="27" width="11" height="11" fill="url(#creamRibbon)"/>
+      <path d="M252 27C244 15 231 17 235 25C237 28 246 27 252 27Z" fill="url(#creamRibbon)"/>
+      <path d="M252 27C260 15 273 17 269 25C267 28 258 27 252 27Z" fill="url(#creamRibbon)"/>
+      <circle cx="252" cy="26.5" r="3.5" fill="#FFF9EE"/>
+    </g>
+  </g>
+</svg>
