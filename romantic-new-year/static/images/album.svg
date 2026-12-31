@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88 88" fill="none">
+  <defs>
+    <linearGradient id="bookCover" x1="16" y1="12" x2="72" y2="78" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#842A40"/>
+      <stop offset="52%" stop-color="#651E30"/>
+      <stop offset="100%" stop-color="#3E101C"/>
+    </linearGradient>
+    <linearGradient id="bookSpine" x1="16" y1="12" x2="26" y2="12" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#340C16"/>
+      <stop offset="55%" stop-color="#581828"/>
+      <stop offset="100%" stop-color="#42111D"/>
+    </linearGradient>
+    <linearGradient id="bookGold" x1="20" y1="14" x2="72" y2="74" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFE6A7"/>
+      <stop offset="50%" stop-color="#D9B575"/>
+      <stop offset="100%" stop-color="#A67F40"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Soft drop shadow -->
+  <rect x="18" y="16" width="56" height="64" rx="6" fill="#080F19" opacity="0.55"/>
+
+  <!-- Back cover + cream page block at top/right -->
+  <path d="M20 15C20 12.2 22.2 10 25 10H67C69.8 10 72 12.2 72 15V69C72 71.8 69.8 74 67 74H20V15Z" fill="#4A1422"/>
+  <path d="M22 13H68C70 13 71 14 71 16V71H22V13Z" fill="#F6E9D6"/>
+  <line x1="69" y1="15" x2="69" y2="70" stroke="#DECBB0" stroke-width="1"/>
+
+  <!-- Main burgundy leather front cover -->
+  <path d="M16 17C16 14.2 18.2 12 21 12H65C67.8 12 70 14.2 70 17V72C70 74.8 67.8 77 65 77H21C18.2 77 16 74.8 16 72V17Z"
+        fill="url(#bookCover)" stroke="url(#bookGold)" stroke-width="1.2"/>
+
+  <!-- Spine ridge and gold ribs -->
+  <path d="M16 17C16 14.2 18.2 12 21 12H25V77H21C18.2 77 16 74.8 16 72V17Z" fill="url(#bookSpine)"/>
+  <line x1="25" y1="12.5" x2="25" y2="76.5" stroke="#D9B575" stroke-width="0.9" stroke-opacity="0.65"/>
+  <path d="M16.5 23H24.5M16.5 34H24.5M16.5 55H24.5M16.5 66H24.5" stroke="url(#bookGold)" stroke-width="1.2" stroke-linecap="round"/>
+
+  <!-- Ornate gold inner frame & corners -->
+  <rect x="30" y="18" width="34" height="53" rx="2.5" stroke="url(#bookGold)" stroke-width="1" stroke-opacity="0.82"/>
+  <path d="M64 12.5L69.5 18V14.5C69.5 13.4 68.6 12.5 67.5 12.5H64Z" fill="url(#bookGold)"/>
+  <path d="M64 76.5L69.5 71V74.5C69.5 75.6 68.6 76.5 67.5 76.5H64Z" fill="url(#bookGold)"/>
+
+  <!-- Central embossed golden heart emblem -->
+  <path d="M47 50.5C46.7 50.5 46.4 50.3 46.1 50.1C42.5 47 39.6 44.2 39.6 40.5C39.6 38 41.5 36.1 43.9 36.1C45.3 36.1 46.4 36.8 47 37.8C47.6 36.8 48.7 36.1 50.1 36.1C52.5 36.1 54.4 38 54.4 40.5C54.4 44.2 51.5 47 47.9 50.1C47.6 50.3 47.3 50.5 47 50.5Z"
+        fill="url(#bookGold)"/>
+
+  <!-- Little gold bookmark ribbon peeking at bottom -->
+  <path d="M43 77V83L46.5 80.5L50 83V77" fill="#D9B575"/>
+</svg>

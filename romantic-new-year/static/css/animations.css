@@ -1,0 +1,224 @@
+/* =========================================================
+   KEYFRAME ANIMATIONS & VUE TRANSITIONS (GPU-friendly: transform & opacity)
+   ========================================================= */
+
+@keyframes skyTwinkle {
+  0% { opacity: 0.45; }
+  100% { opacity: 0.85; }
+}
+
+@keyframes gentleHeartPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.08); }
+}
+
+@keyframes floatMiniHeart {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.5);
+  }
+  30% {
+    opacity: 0.95;
+    transform: translateY(-12px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-44px) scale(0.8);
+  }
+}
+
+@keyframes soundWave {
+  0%, 100% { height: 5px; }
+  50% { height: 16px; }
+}
+
+@keyframes bulbTwinkle {
+  0% { opacity: 0.52; transform: scale(0.88); }
+  100% { opacity: 1; transform: scale(1.12); }
+}
+
+@keyframes starSlowBreath {
+  0%, 100% { opacity: 0.55; transform: scale(0.92); }
+  50% { opacity: 1; transform: scale(1.14); }
+}
+
+@keyframes availableCardGlow {
+  0%, 100% {
+    box-shadow:
+      0 0 14px rgba(255, 230, 167, 0.65),
+      0 0 28px rgba(217, 181, 117, 0.32),
+      0 7px 16px rgba(0, 0, 0, 0.5);
+  }
+  50% {
+    box-shadow:
+      0 0 22px rgba(255, 249, 238, 0.92),
+      0 0 40px rgba(255, 230, 167, 0.58),
+      0 7px 16px rgba(0, 0, 0, 0.5);
+  }
+}
+
+@keyframes padlockWiggle {
+  0%, 100% { transform: rotate(0deg); }
+  20% { transform: rotate(-16deg); }
+  40% { transform: rotate(15deg); }
+  60% { transform: rotate(-12deg); }
+  80% { transform: rotate(9deg); }
+}
+
+@keyframes heartRingPulse {
+  0% {
+    opacity: 0.65;
+    transform: translate(-50%, -50%) scale(0.82);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.65);
+  }
+}
+
+@keyframes shootingStarFly {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(-32deg) scaleX(0.4);
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-340px, 210px, 0) rotate(-32deg) scaleX(1.15);
+  }
+}
+
+@keyframes starDotTwinkle {
+  0%, 100% { opacity: 0.25; transform: scale(0.85); }
+  50% { opacity: 0.95; transform: scale(1.2); }
+}
+
+/* =========================================================
+   VUE TRANSITION CLASSES
+   ========================================================= */
+.modal-fade-enter-active,
+.modal-fade-leave-active {
+  transition: opacity 0.34s ease;
+}
+
+.modal-fade-enter-from,
+.modal-fade-leave-to {
+  opacity: 0;
+}
+
+.star-sky-fade-enter-active,
+.star-sky-fade-leave-active {
+  transition: opacity 0.55s ease;
+}
+
+.star-sky-fade-enter-from,
+.star-sky-fade-leave-to {
+  opacity: 0;
+}
+
+.fade-float-enter-active,
+.fade-float-leave-active {
+  transition: opacity 0.38s ease, transform 0.38s ease;
+}
+
+.fade-float-enter-from,
+.fade-float-leave-to {
+  opacity: 0;
+  transform: translate(-50%, -6px);
+}
+
+.pop-soft-enter-active,
+.pop-soft-leave-active {
+  transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pop-soft-enter-from,
+.pop-soft-leave-to {
+  opacity: 0;
+  transform: scale(0.75);
+}
+
+/* Card Deck Slide Next / Prev */
+.slide-next-enter-active,
+.slide-next-leave-active,
+.slide-prev-enter-active,
+.slide-prev-leave-active {
+  transition: opacity 0.17s ease, transform 0.17s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.slide-next-enter-from {
+  opacity: 0;
+  transform: translateX(26px);
+}
+.slide-next-leave-to {
+  opacity: 0;
+  transform: translateX(-26px);
+}
+
+.slide-prev-enter-from {
+  opacity: 0;
+  transform: translateX(-26px);
+}
+.slide-prev-leave-to {
+  opacity: 0;
+  transform: translateX(26px);
+}
+
+/* Realistic 3D Book Page Turn */
+.page-flip-next-enter-active,
+.page-flip-next-leave-active,
+.page-flip-prev-enter-active,
+.page-flip-prev-leave-active {
+  transition: opacity 0.34s ease, transform 0.38s cubic-bezier(0.25, 0.9, 0.35, 1);
+  transform-style: preserve-3d;
+}
+
+.page-flip-next-enter-from {
+  opacity: 0;
+  transform: perspective(1100px) rotateY(22deg) translateX(14px);
+}
+.page-flip-next-leave-to {
+  opacity: 0;
+  transform: perspective(1100px) rotateY(-24deg) translateX(-14px);
+}
+
+.page-flip-prev-enter-from {
+  opacity: 0;
+  transform: perspective(1100px) rotateY(-22deg) translateX(-14px);
+}
+.page-flip-prev-leave-to {
+  opacity: 0;
+  transform: perspective(1100px) rotateY(24deg) translateX(14px);
+}
+
+/* Envelope -> Unfolded Letter */
+.envelope-swap-enter-active,
+.envelope-swap-leave-active {
+  transition: opacity 0.42s ease, transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.envelope-swap-enter-from {
+  opacity: 0;
+  transform: translateY(22px) scale(0.94);
+}
+
+.envelope-swap-leave-to {
+  opacity: 0;
+  transform: translateY(-16px) scale(0.95);
+}
+
+/* Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.12s !important;
+  }
+}

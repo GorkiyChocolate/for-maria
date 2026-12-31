@@ -1,0 +1,602 @@
+:root {
+  --c-night: #080F19;
+  --c-pine-deep: #101D19;
+  --c-pine-dark: #153F30;
+  --c-pine-main: #20543D;
+  --c-pine-light: #2D6B4A;
+  --c-pine-lit: #387B55;
+  --c-burgundy: #651E30;
+  --c-burgundy-dark: #44121F;
+  --c-gold: #D9B575;
+  --c-gold-dim: rgba(217, 181, 117, 0.36);
+  --c-garland: #FFE6A7;
+  --c-cream: #F6E9D6;
+  --c-warm-white: #FFF9EE;
+
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-script: 'Marck Script', cursive;
+  --font-ui: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+
+  --app-height: 100vh;
+}
+
+@supports (height: 100dvh) {
+  :root {
+    --app-height: 100dvh;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: var(--app-height);
+  overflow: hidden;
+  overscroll-behavior: none;
+  background-color: var(--c-night);
+  color: var(--c-warm-white);
+  font-family: var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  user-select: none;
+}
+
+button {
+  font-family: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--c-garland);
+  outline-offset: 3px;
+}
+
+/* =========================================================
+   NIGHT SKY & TWINKLING STARS BACKGROUND
+   ========================================================= */
+.night-sky {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 85% 65% at 50% 52%, rgba(21, 63, 48, 0.24) 0%, rgba(16, 29, 25, 0.35) 42%, rgba(8, 15, 25, 0.98) 100%),
+    linear-gradient(180deg, #060B13 0%, #080F19 52%, #0D1819 100%);
+}
+
+.sky-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 50%, transparent 48%, rgba(4, 8, 14, 0.62) 100%);
+}
+
+.sky-stars {
+  position: absolute;
+  inset: 0;
+  background-repeat: repeat;
+}
+
+.sky-stars--far {
+  opacity: 0.55;
+  background-size: 260px 260px;
+  background-image:
+    radial-gradient(1px 1px at 24px 36px, #FFF9EE, transparent),
+    radial-gradient(1.2px 1.2px at 88px 142px, #FFE6A7, transparent),
+    radial-gradient(1px 1px at 156px 52px, #FFF9EE, transparent),
+    radial-gradient(1.3px 1.3px at 212px 196px, #D9B575, transparent),
+    radial-gradient(1px 1px at 134px 228px, #FFF9EE, transparent),
+    radial-gradient(1.1px 1.1px at 46px 198px, #FFE6A7, transparent),
+    radial-gradient(1px 1px at 234px 92px, #FFF9EE, transparent);
+}
+
+.sky-stars--near {
+  opacity: 0.72;
+  background-size: 340px 340px;
+  background-image:
+    radial-gradient(1.6px 1.6px at 62px 78px, #FFE6A7, transparent),
+    radial-gradient(1.4px 1.4px at 198px 44px, #FFF9EE, transparent),
+    radial-gradient(1.8px 1.8px at 284px 168px, #FFE6A7, transparent),
+    radial-gradient(1.4px 1.4px at 118px 264px, #D9B575, transparent),
+    radial-gradient(1.5px 1.5px at 262px 292px, #FFF9EE, transparent);
+  animation: skyTwinkle 7s ease-in-out infinite alternate;
+}
+
+.sky-horizon-glow {
+  position: absolute;
+  left: 50%;
+  bottom: -8%;
+  transform: translateX(-50%);
+  width: min(760px, 130vw);
+  height: 45vh;
+  background: radial-gradient(ellipse at center, rgba(217, 181, 117, 0.08) 0%, transparent 70%);
+}
+
+/* =========================================================
+   SNOW CANVAS
+   ========================================================= */
+.snow-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* =========================================================
+   APP ROOT
+   ========================================================= */
+.app-root {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  height: var(--app-height);
+  overflow: hidden;
+}
+
+/* =========================================================
+   FIRST SCREEN — INTRO CARD
+   ========================================================= */
+.intro-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding:
+    calc(20px + var(--safe-top))
+    calc(20px + var(--safe-right))
+    calc(24px + var(--safe-bottom))
+    calc(20px + var(--safe-left));
+}
+
+.intro-card {
+  position: relative;
+  width: min(344px, 90vw);
+  min-height: 296px;
+  padding: 34px 28px 28px;
+  border-radius: 20px;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(217, 181, 117, 0.13), transparent 62%),
+    linear-gradient(165deg, rgba(16, 29, 25, 0.94) 0%, rgba(8, 15, 25, 0.97) 100%);
+  border: 1px solid rgba(217, 181, 117, 0.42);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.65),
+    0 0 42px rgba(217, 181, 117, 0.09);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.intro-card__border {
+  position: absolute;
+  inset: 7px;
+  border-radius: 14px;
+  border: 1px solid rgba(217, 181, 117, 0.18);
+  pointer-events: none;
+}
+
+.intro-heart-wrap {
+  width: 38px;
+  height: 38px;
+  margin-bottom: 16px;
+  filter: drop-shadow(0 0 12px rgba(255, 230, 167, 0.35));
+  animation: gentleHeartPulse 3s ease-in-out infinite;
+}
+
+.intro-heart-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.intro-question-body {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.intro-question {
+  margin: 0 0 26px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.75rem, 6.2vw, 2.05rem);
+  line-height: 1.24;
+  letter-spacing: 0.01em;
+  color: var(--c-warm-white);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.intro-actions {
+  width: 100%;
+  max-width: 264px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.btn-yes {
+  width: 100%;
+  min-height: 48px;
+  height: 48px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #E8C788 0%, #D9B575 52%, #BC9553 100%);
+  color: #1A1208;
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 0.98rem;
+  letter-spacing: 0.03em;
+  box-shadow:
+    0 6px 20px rgba(217, 181, 117, 0.26),
+    inset 0 1px 0 rgba(255, 249, 238, 0.65);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-yes:active {
+  transform: scale(0.96);
+}
+
+.intro-hint {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  color: rgba(246, 233, 214, 0.66);
+  letter-spacing: 0.02em;
+}
+
+.intro-accepted-body {
+  position: relative;
+  padding: 18px 8px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.intro-accepted-text {
+  margin: 0;
+  font-family: var(--font-script);
+  font-size: clamp(1.9rem, 7vw, 2.25rem);
+  color: var(--c-garland);
+  text-shadow: 0 0 18px rgba(255, 230, 167, 0.35);
+}
+
+.intro-floating-hearts {
+  position: absolute;
+  inset: -24px -10px 0;
+  pointer-events: none;
+}
+
+.mini-gold-heart {
+  position: absolute;
+  left: calc(10% + (var(--h-idx) * 11%));
+  bottom: 42%;
+  width: 15px;
+  height: 15px;
+  opacity: 0;
+  animation: floatMiniHeart 1.55s ease-out forwards;
+  animation-delay: calc((var(--h-idx) - 1) * 0.09s);
+}
+
+/* =========================================================
+   MAIN SCENE LAYOUT (Mobile-first: 390 x 844 iPhone 12)
+   ========================================================= */
+.main-scene {
+  position: relative;
+  width: 100%;
+  height: var(--app-height);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding:
+    calc(8px + var(--safe-top))
+    calc(10px + var(--safe-right))
+    calc(8px + var(--safe-bottom))
+    calc(10px + var(--safe-left));
+}
+
+.viewport-snowbank {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 76px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.viewport-snowbank svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* =========================================================
+   TOP HEADER: "2026 — ∞" & "Нурасыл & Мария"
+   ========================================================= */
+.scene-header {
+  position: relative;
+  z-index: 12;
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-top: 2px;
+}
+
+.header-title {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-variant-numeric: lining-nums;
+  font-weight: 500;
+  font-size: clamp(1.75rem, 5.4vw, 2.45rem);
+  line-height: 1.05;
+  letter-spacing: 0.08em;
+  color: var(--c-cream);
+  text-shadow: 0 2px 18px rgba(217, 181, 117, 0.25);
+}
+
+.header-year {
+  white-space: pre;
+}
+
+.infinity-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  margin: -6px -6px -6px -2px;
+  padding: 4px 8px;
+  color: var(--c-gold);
+  font-family: var(--font-display);
+  font-size: 1.18em;
+  line-height: 1;
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.infinity-glyph {
+  position: relative;
+  z-index: 2;
+  display: inline-block;
+  text-shadow: 0 0 16px rgba(255, 230, 167, 0.42);
+}
+
+.infinity-trace-svg {
+  position: absolute;
+  width: 58px;
+  height: 30px;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -48%);
+  pointer-events: none;
+  z-index: 3;
+  opacity: 0;
+}
+
+.infinity-btn--active .infinity-trace-svg {
+  opacity: 1;
+}
+
+.infinity-trace-path {
+  stroke-dasharray: 160;
+  stroke-dashoffset: 160;
+  filter: drop-shadow(0 0 6px #FFE6A7);
+}
+
+.header-names {
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(0.98rem, 3.3vw, 1.2rem);
+  letter-spacing: 0.12em;
+  color: rgba(246, 233, 214, 0.84);
+}
+
+.infinity-message-banner {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: min(330px, 88vw);
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(16, 29, 25, 0.96), rgba(8, 15, 25, 0.96));
+  border: 1px solid rgba(217, 181, 117, 0.55);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55), 0 0 20px rgba(255, 230, 167, 0.16);
+  z-index: 25;
+  cursor: pointer;
+}
+
+.infinity-message-text {
+  font-family: var(--font-script);
+  font-size: clamp(1.12rem, 3.8vw, 1.32rem);
+  color: var(--c-garland);
+  white-space: normal;
+}
+
+/* =========================================================
+   FLOATING CORNER CONTROLS (Bottom-Left Music, Bottom-Right Album)
+   ========================================================= */
+.corner-controls {
+  position: fixed;
+  bottom: calc(12px + var(--safe-bottom));
+  z-index: 18;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.corner-controls--left {
+  left: calc(12px + var(--safe-left));
+}
+
+.corner-controls--right {
+  right: calc(12px + var(--safe-right));
+}
+
+.floating-icon-btn {
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+  min-height: 48px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, rgba(28, 52, 43, 0.92), rgba(8, 15, 25, 0.94));
+  border: 1px solid rgba(217, 181, 117, 0.45);
+  box-shadow:
+    0 8px 22px rgba(0, 0, 0, 0.55),
+    0 0 16px rgba(217, 181, 117, 0.12);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.floating-icon-btn:active {
+  transform: scale(0.93);
+}
+
+/* Music wave bars */
+.music-btn {
+  position: relative;
+}
+
+.music-waves {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  height: 18px;
+  width: 20px;
+}
+
+.music-bar {
+  width: 2.4px;
+  border-radius: 2px;
+  background-color: rgba(217, 181, 117, 0.72);
+  transition: height 0.25s ease, background-color 0.25s ease, opacity 0.25s ease;
+}
+
+.music-bar--1 { height: 7px; }
+.music-bar--2 { height: 14px; }
+.music-bar--3 { height: 10px; }
+.music-bar--4 { height: 12px; }
+
+.music-btn:not(.is-playing) .music-waves {
+  opacity: 0.72;
+}
+
+.music-btn:not(.is-playing)::after {
+  content: "";
+  position: absolute;
+  width: 22px;
+  height: 1.5px;
+  background: rgba(217, 181, 117, 0.75);
+  transform: rotate(-38deg);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+.music-btn.is-playing {
+  border-color: rgba(255, 230, 167, 0.75);
+  box-shadow:
+    0 8px 22px rgba(0, 0, 0, 0.55),
+    0 0 20px rgba(255, 230, 167, 0.24);
+}
+
+.music-btn.is-playing .music-bar {
+  background-color: var(--c-garland);
+}
+
+.music-btn.is-playing .music-bar--1 {
+  animation: soundWave 1.05s ease-in-out infinite 0s;
+}
+.music-btn.is-playing .music-bar--2 {
+  animation: soundWave 0.85s ease-in-out infinite 0.18s;
+}
+.music-btn.is-playing .music-bar--3 {
+  animation: soundWave 1.15s ease-in-out infinite 0.34s;
+}
+.music-btn.is-playing .music-bar--4 {
+  animation: soundWave 0.95s ease-in-out infinite 0.12s;
+}
+
+/* Album button */
+.album-trigger-btn {
+  width: 52px;
+  height: 52px;
+  min-width: 52px;
+  min-height: 52px;
+  border-radius: 14px;
+  padding: 3px;
+  position: relative;
+}
+
+.album-icon-img {
+  width: 42px;
+  height: 42px;
+  display: block;
+  pointer-events: none;
+}
+
+.album-progress-dot {
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--c-garland);
+  border: 2px solid var(--c-night);
+  box-shadow: 0 0 8px var(--c-garland);
+}
+
+/* Persistent Final Envelope Reopen Button */
+.envelope-shortcut-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  border-color: rgba(255, 230, 167, 0.7);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55), 0 0 18px rgba(255, 230, 167, 0.25);
+}
+
+.envelope-mini-img {
+  width: 34px;
+  height: auto;
+  display: block;
+  pointer-events: none;
+}

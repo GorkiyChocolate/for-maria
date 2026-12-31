@@ -1,0 +1,36 @@
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Personal photos (keep folder via .gitkeep)
+static/images/photos/*
+!static/images/photos/.gitkeep
+
+# Personal audio files (keep folder via .gitkeep)
+static/audio/*
+!static/audio/.gitkeep
+
+# Temporary & test artifacts
+*.log
+*.tmp
+*.swp
+*~
+.coverage
+htmlcov/
+playwright-report/
+test-results/
+
+# OS & IDE system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/

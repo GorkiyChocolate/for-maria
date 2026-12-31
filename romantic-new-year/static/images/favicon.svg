@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="goldHeart" x1="12" y1="10" x2="52" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFE6A7"/>
+      <stop offset="50%" stop-color="#D9B575"/>
+      <stop offset="100%" stop-color="#A88244"/>
+    </linearGradient>
+    <radialGradient id="heartGlow" cx="50%" cy="45%" r="50%">
+      <stop offset="0%" stop-color="#FFE6A7" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#080F19" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="32" cy="32" r="30" fill="url(#heartGlow)"/>
+  <path d="M32 54.5C31.1 54.5 30.2 54.1 29.4 53.4C18.6 44.2 10 35.8 10 24.6C10 17.2 15.8 11.5 23 11.5C27.1 11.5 30.4 13.5 32 16.4C33.6 13.5 36.9 11.5 41 11.5C48.2 11.5 54 17.2 54 24.6C54 35.8 45.4 44.2 34.6 53.4C33.8 54.1 32.9 54.5 32 54.5Z"
+        fill="url(#goldHeart)" stroke="#FFF9EE" stroke-width="1.4" stroke-opacity="0.65"/>
+  <path d="M21.5 16.5C18.2 17.2 15.6 20.1 15.2 23.8" stroke="#FFF9EE" stroke-width="2" stroke-linecap="round" stroke-opacity="0.7"/>
+</svg>
